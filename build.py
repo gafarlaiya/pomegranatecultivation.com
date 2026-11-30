@@ -135,7 +135,7 @@ if __name__ == "__main__":
     for f in os.listdir(os.path.join(ROOT, "img")):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(DIST, "img", f))
     open(os.path.join(DIST, "icon.svg"), "w").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("<svg ", '<svg width="64" height="64" ', 1))
-    open(os.path.join(DIST, "88faf5c1773848ceb084e5c8df7d8edf.txt"), "w").write("88faf5c1773848ceb084e5c8df7d8edf")
+    open(os.path.join(DIST, "5b01c0b2c3da491ca8bc0515be60c029.txt"), "w").write("5b01c0b2c3da491ca8bc0515be60c029")
     home()
     about()
     for a in ARTICLES:
