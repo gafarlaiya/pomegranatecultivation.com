@@ -1,4 +1,5 @@
 from article import table, callout, steps, checks, cards
+import sources as S
 
 PATH = "/fruit-cracking/"
 KICKER = "Fruit quality guide"
@@ -26,11 +27,12 @@ SECTIONS = [
 """ + table(["Practice", "Evidence status", "Basis"], [
     ["Uniform drip scheduling that matches water use by plant age and bahar (about 2 to 70 litres per tree per day) and avoids dry-then-wet shocks", "Official recommendation; the main control", "ICAR-NRCP and MANAGE (2022); ICAR-CIAH (2018)"],
     ["Organic mulch (crop residue or straw) in the basin to buffer soil moisture and root temperature", "Official recommendation", "ICAR-CIAH (2018)"],
-    ["Calcium and boron: soil gypsum 1.14 kg per tree with magnesium sulphate 300 g per tree; foliar boric acid 0.2 to 0.25%, calcium, or a chelated micronutrient mix at 3 g per litre", "Official recommendation and peer-reviewed trial", "ICAR-NRCP advisory (Dec 2023 to Jan 2024); Pavhane et al. (2022)"],
+    ["Calcium and boron nutrition, only where a soil or leaf test shows need (see the fertilizer guide table)", "Institutional nutrient statements. We have not shown that they were written as cracking treatments", "ICAR-NRCP advisory (Dec 2023 to Jan 2024), PDF pp. 3 to 4"],
     ["Fruit bagging with butter-paper or polypropylene non-woven bags, and windbreaks", "Official recommendation; buffers surface temperature and humidity swings", "ICAR-NRCP FAQ (2018); ICAR-CIAH (2018)"],
     ["A single late spray of an unregistered growth regulator or a proprietary anti-cracking tonic after cracking has started", "Not verified, unproven. GA3 and NAA have no pomegranate label", "CIB&RC PGR list as read for the research file"],
 ]) + """
-<p>ICAR-NRCP pairs foliar boron with soil gypsum to reduce cracking of young fruit. Boron has a narrow safe margin, so measure carefully.</p>"""),
+<p><b>Boron.</b> The ICAR-NRCP advisory for Dec 2023 to Jan 2024 records boric acid at 2.5 g per litre in its flowering and fruit-setting section and again in its fruit-enlargement section, together with zinc and manganese sulphates (PDF pp. 3 to 4). The advisory passages do not give a spray count, interval or "before bud" timing, so none is given here, and we have not shown that they were written as a cracking treatment. This is one institutional source statement, not a prescription or a validated field recommendation for every product and condition. Boron has a narrow margin between enough and toxic, so test first and check the product label with your KVK.</p>
+<p><b>Soil gypsum and magnesium sulphate.</b> The same advisory lists soil gypsum at 1.14 kg per tree with magnesium sulphate at 300 g per tree in its nutrient section (PDF p. 3). It is a nutrient recommendation; our files do not show it was written as a cracking treatment. Your need depends on your soil test and water, so treat the figures as the institution's reference, not your dose.</p>"""),
 ("irrigation", "Irrigation after fruit set", """
 <p>Water behaviour is the single most useful thing to fix. In an abstract cited by the research file, a 5-day irrigation interval on light soil gave 21.3% cracked fruit. Match drip to the daily table in the <a href="/pomegranate-irrigation/">irrigation guide</a>, check soil moisture by hand at 15 to 20 cm, and avoid long gaps. If rain is forecast after a dry spell, do not irrigate heavily just before it. On light soil, shorter and more frequent irrigations are safer than long gaps followed by a flood.</p>""" + callout("tip", "Keep records", "Note the date each time cracking appears, together with the last irrigation and the last rain. In two seasons you will see your own pattern, which is more useful than a general rule.")),
 ("sun", "Sunburn, hail, wind and cold: protecting the rind", """
@@ -42,9 +44,9 @@ SECTIONS = [
 ]) ),
 ("steps", "A prevention calendar", """
 """ + steps([
-    ("Before flowering", "Correct boron and calcium shortage with the basal and foliar programme in the fertilizer guide. Set up drip and mulch."),
+    ("Before flowering", "Confirm any boron or calcium shortage with a soil or leaf test and a trained adviser before correcting it. Set up drip and mulch."),
     ("Fruit set to 60 days", "Keep irrigation even. Thin to the crop load for the tree's age. Control thrips, which scar the rind."),
-    ("60 to 120 days", "Bag fruit, spray calcium or boron as planned, and watch weather forecasts."),
+    ("60 to 120 days", "Bag fruit, act on your test and adviser advice for calcium or boron, and watch weather forecasts."),
     ("Last 30 days", "Do not let soil dry out and then flood. Keep drains open. Pick on time and collect cracked fruit, which attracts fruit flies and rots."),
 ]) + "<p>Cracked fruit that is picked early can still be sold at a lower grade, but it is a door for post-harvest rots, so handle it separately from clean fruit.</p>"),
 ("loss", "How serious is it?", """
@@ -54,21 +56,20 @@ SECTIONS = [
 FAQ = [
     ("Why do pomegranate fruits crack?", "Mostly because soil moisture swings: a dry spell hardens the rind and sudden rain or heavy irrigation swells the arils. Heat, low boron and calcium, sunburn and soft-rind varieties add to it."),
     ("How do I stop pomegranate fruit cracking?", "Keep drip irrigation even, mulch the basin, correct calcium and boron, bag fruit and use windbreaks. ICAR-CIAH and ICAR-NRCP list these."),
-    ("Which spray prevents cracking?", "Boron and calcium nutrition help the rind. A late spray of an unregistered growth regulator or tonic after cracking starts is not verified and does not reverse it."),
-    ("Does boron reduce cracking?", "ICAR-NRCP pairs foliar boron with soil gypsum to reduce young-fruit cracking."),
+    ("Which spray prevents cracking?", "Even irrigation and mulch are the main controls. Boron and calcium matter only where a test shows a shortage. A late spray of an unregistered growth regulator or tonic after cracking starts is not verified and does not reverse it."),
+    ("Does boron reduce cracking?", "The ICAR-NRCP Dec 2023 to Jan 2024 advisory records boric acid at 2.5 g per litre at its flowering and fruit-setting and fruit-enlargement stages. We have not shown that it was written as a cracking treatment, and no spray count or interval is supported, so we give none. Boron has a narrow safe margin, so test first."),
     ("Which varieties crack the most?", "Soft or thin-rind types like Ganesh, Dholka and Jalore Seedless under irregular moisture. Jalore Seedless showed the least cracking in the arid zone in an ICAR-CIAH report."),
     ("Is cracking worse in some bahars?", "Yes. Hot dry days with cool humid nights are risky in Mrig bahar (November to January) in Rajasthan and Gujarat and in Hasta bahar (February to April) in Maharashtra."),
     ("How much crop is lost to cracking?", "25 to 60% in arid and semi-arid belts, according to ICAR-CIAH."),
     ("Does fruit bagging help?", "ICAR-NRCP and ICAR-CIAH list bagging and windbreaks to buffer temperature and humidity swings, and bagging also reduces sunburn and thrips."),
 ]
 PAS = ["pomegranate fruit cracking", "anar fal fatna", "pomegranate cracking remedy", "pomegranate boron spray", "pomegranate fruit splitting", "calcium for pomegranate", "pomegranate sunburn", "anar fal tadakna"]
-RELATED = [("/pomegranate-irrigation/", "Irrigation guide", "The main control."), ("/pomegranate-fertilizer/", "Fertilizer guide", "Boron and calcium doses."), ("/pomegranate-varieties/", "Varieties", "Rind and cracking tendency.")]
+RELATED = [("/pomegranate-irrigation/", "Irrigation guide", "The main control."), ("/pomegranate-fertilizer/", "Fertilizer guide", "Micronutrient reference table."), ("/pomegranate-varieties/", "Varieties", "Rind and cracking tendency.")]
 SOURCES = [
     "ICAR-CIAH Bikaner (2018). Pomegranate, Technical Bulletin No. 65, pp. 12 and 25.",
     "MANAGE and ICAR-NRCP (2022). High-tech Pomegranate Production Practices, pp. 26 to 28, 36 to 37.",
-    "ICAR-NRCP. Bimonthly Advisory for Bearing Pomegranate Orchards, Dec 2023 to Jan 2024, pp. 1 and 3.",
+    dict(S.ADVISORY, locator="PDF pp. 3 to 4 (boric acid, sections II.B.I and II.B.II); PDF p. 3 (gypsum, magnesium sulphate)"),
     "ICAR-NRCP. Frequently Asked Questions on Pomegranate (2018).",
-    "Pavhane et al. (2022). The Pharma Innovation Journal 11(1):124 to 128.",
     "Marathe et al. (2018). Irrigation frequency in light soils (abstract); Kumar et al. (2019) Fruits 74(4).",
     "NRAA and PMFBY (2022). Compendium, pp. 26 to 30 (hail and frost).",
     "CIB&RC. Major Uses of Pesticides: PGRs, as read for the research file. Check the live list.",
