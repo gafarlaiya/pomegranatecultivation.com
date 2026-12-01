@@ -39,6 +39,23 @@
     render();
   }
 
+  // ---- drip run time ----
+  var rf = $("rt-form");
+  if (rf) {
+    var rrender = function () {
+      var out = $("rt-out"); out.textContent = "";
+      var r = C.runtime({ litres: parseFloat($("rt-litres").value), emitters: parseFloat($("rt-emit").value), lph: parseFloat($("rt-lph").value) });
+      if (r.error) { out.appendChild(el("p", r.error, "calc-msg")); return; }
+      var h = Math.floor(r.hours), m = Math.round((r.hours - h) * 60);
+      if (m === 60) { h += 1; m = 0; }
+      out.appendChild(el("h3", "Run time per tree"));
+      out.appendChild(table(["Item", "Value"], [["Water delivered per tree per hour", fmt(r.perTreeLph, 1) + " L/h"], ["Run time", h + " h " + m + " min (" + fmt(r.minutes, 0) + " minutes)"]]));
+      out.appendChild(el("p", "Worked from your numbers only. It assumes every emitter really delivers the discharge you measured and that pressure and filters are normal. Check the result with a soil moisture test, as described above, and adjust.", "calc-warn"));
+    };
+    rf.addEventListener("input", rrender); rf.addEventListener("submit", function (e) { e.preventDefault(); rrender(); });
+    rrender();
+  }
+
   // ---- fertilizer ----
   var ff = $("fz-form");
   if (ff) {
@@ -52,19 +69,33 @@
       var out = $("fz-out"); out.textContent = "";
       var key = $("fz-preset").value, p = C.PRESETS[key], age = parseInt($("fz-age").value, 10);
       var plants = parseFloat($("fz-plants").value);
-      if (!(plants > 0 && plants < 1000)) { out.appendChild(el("p", "Enter the number of plants per acre (1 to 999).", "calc-msg")); return; }
+      if (!p) return;
+      if (!(plants > 0 && plants < 1000)) { out.appendChild(el("p", "Enter the number of living plants per acre (1 to 999).", "calc-msg")); return; }
       var d = C.doseFor(key, age); if (!d) return;
       var mode = $("fz-mode").value;
       var r = C.calculate({ N: d.npk[0], P: d.npk[1], K: d.npk[2], plants: plants, mode: mode });
+      if (r.error) { out.appendChild(el("p", r.error, "calc-msg")); return; }
       out.appendChild(el("h3", "Your result"));
-      out.appendChild(el("p", "Source: " + p.label + " (" + p.src + "). Published dose for year " + d.usedAge + (d.usedAge === p.last ? " onwards" : "") + ": N " + d.npk[0] + " : P₂O₅ " + d.npk[1] + " : K₂O " + d.npk[2] + " g per plant per year. Organic manure in the same source: " + d.fym + ".", "calc-src"));
-      r.warnings.forEach(function (w) { out.appendChild(el("p", w, "calc-warn")); });
-      var names = { urea: "Urea (46% N)", ssp: "Single super phosphate (16% P₂O₅)", dap: "DAP (18% N, 46% P₂O₅)", mop: "Muriate of potash (60% K₂O)", sop: "Sulphate of potash (50% K₂O)" };
+      out.appendChild(table(["Step", "What the calculator used"], [
+        ["1. Source", p.label + ". " + p.src + "."],
+        ["2. Plant age", (age >= 5 ? "5 years or more" : age + (age === 1 ? " year" : " years")) + ". The table row used is year " + d.usedAge + (d.usedAge === p.last ? " onwards" : "") + ". Age counts from planting."],
+        ["3. Annual nutrient target", "N " + d.npk[0] + " : P2O5 " + d.npk[1] + " : K2O " + d.npk[2] + " g per plant per year, as printed by the source (nutrient units, not product weight)."],
+        ["4. Organic manure (separate)", d.fym + ". Not converted to nutrients and not subtracted from the target."],
+        ["5. Plants", fmt(plants, 1) + " living plants per acre."]
+      ]));
+      var names = { urea: "Urea", ssp: "Single super phosphate", dap: "DAP", mop: "Muriate of potash", sop: "Sulphate of potash" };
       var order = mode === "straight" ? ["urea", "ssp", "mop"] : mode === "dap_mop" ? ["dap", "urea", "mop"] : ["dap", "urea", "sop"];
+      out.appendChild(el("h4", "Assumed fertilizer analysis"));
+      out.appendChild(table(["Fertilizer", "Assumed analysis"], order.map(function (k) { return [names[k], C.GRADES[k].text]; })));
+      out.appendChild(el("p", "These are standard grades. If the analysis printed on your bag is different, the numbers below will be off by the same proportion. Use the bag label.", "small"));
+      r.warnings.forEach(function (w) { out.appendChild(el("p", w, "calc-warn")); });
+      out.appendChild(el("h4", "Fertilizer quantity"));
       out.appendChild(table(["Fertilizer", "kg per plant per year", "kg per acre per year (" + fmt(plants, 1) + " plants)"],
         order.map(function (k) { return [names[k], fmt(r.perPlant[k], 2), fmt(r.perAcre[k], 1)]; })));
-      out.appendChild(el("p", "When to apply: " + p.splits, "calc-src"));
-      out.appendChild(el("p", "This is the yearly total as printed by the source. It is not subtracted for organic manure or for what your soil already holds. Get a soil and leaf test before you finalise. Calculated from a published recommendation, not a prescription for your orchard.", "calc-warn"));
+      var dl = r.delivered;
+      out.appendChild(el("p", "Nutrients these quantities supply per plant: N " + fmt(dl.N, 0) + " g, P2O5 " + fmt(dl.P, 0) + " g, K2O " + fmt(dl.K, 0) + " g (target N " + r.target.N + ", P2O5 " + r.target.P + ", K2O " + r.target.K + ")." + (r.oversupply ? " Nitrogen is above the target because of DAP." : ""), "calc-src"));
+      out.appendChild(el("p", "When to apply, from the same source: " + p.splits, "calc-src"));
+      out.appendChild(el("p", "This is a nutrient-equivalent conversion of a published figure, not a prescription for your orchard. It does not subtract manure, soil reserves or irrigation-water nutrients. Soil and leaf tests and your local recommendation decide the final dose. The plant count comes from spacing geometry or your own figure: type your real number of living plants, because roads, headlands, dead and missing plants and irregular boundaries lower it.", "calc-warn"));
     };
     ff.addEventListener("input", render2); ff.addEventListener("change", render2); ff.addEventListener("submit", function (e) { e.preventDefault(); render2(); });
     render2();

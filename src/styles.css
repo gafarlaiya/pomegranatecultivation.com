@@ -167,3 +167,15 @@ a.card:hover{border-color:var(--green-500)}
 .imm{border:2px solid var(--green-700);border-radius:var(--radius-md);padding:var(--s4);background:#fff;margin:var(--s4) 0}
 .imm h3{margin-top:0}
 .pillar{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--green-700);color:#fff;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+
+/* evidence labels */
+.ev{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.03em;border-radius:99px;padding:1px 8px;white-space:nowrap;vertical-align:baseline;border:1px solid transparent}
+.ev-official{background:#E6F1EA;color:#1F5C3A;border-color:#B9D8C4}
+.ev-trial{background:#E8EEF8;color:#27457A;border-color:#BCCBE6}
+.ev-survey{background:#F1ECF8;color:#4B3377;border-color:#D3C7E8}
+.ev-extension{background:#F4F1E8;color:#5A4E1F;border-color:#DDD5B5}
+.ev-company{background:#fff;color:#5E1423;border-color:#5E1423}
+.ev-unverified{background:#FBEDEA;color:#8A2C1E;border-color:#E6B8AE}
+.legend{margin:8px 0 12px;font-size:.88rem}.legend summary{cursor:pointer;font-weight:600}.legend ul{list-style:none;padding:0;margin:8px 0}.legend li{margin:6px 0}
+.srcs a{overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}

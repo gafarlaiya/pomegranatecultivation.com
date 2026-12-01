@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 WA = "919978791167"
 PHONE = "+91 99787 91167"
-TODAY = "2026-11-30"
+TODAY = "2026-12-01"
 LIVE = True
 GTM_ID = "GTM-K8SZ739P"
 esc = html.escape
@@ -121,7 +121,7 @@ def about():
 <h2>Who runs this site</h2><p>The site is run by <a href="https://www.gujaratbio.com/">Gujarat Bio Organics Pvt. Ltd.</a>, a manufacturer of organic fertilizers and biostimulants in Bhavnagar, Gujarat, working with farmers since 2006. Gujarat Bio Organics makes the Immunity range, including Immunity Pomegranate Special. Because we sell products, the Immunity schedule on the fertilizer page is clearly marked as a company schedule and is kept apart from the institutional recommendations.</p>
 <h2>How the guides are made</h2><p>Each guide draws on ICAR-NRCP Solapur, ICAR-CIAH Bikaner, NHB, MANAGE, TNAU, state agriculture department and peer-reviewed sources, and lists them at the foot of the page. Every statement is meant to be traceable. Where we could not verify something, such as a Gujarat or Karnataka university fertilizer table, or the current CIB&amp;RC pesticide lists, we say so instead of guessing. We name chemical molecules, never brands, in the agronomy guides.</p>
 <h2>What we do not do</h2><p>We do not promise yields or income. Farmer experiences are individual and results vary with soil, water, weather and care. We do not give a pesticide dose as settled unless it is on the current label. Always follow the pack label and ask your Krishi Vigyan Kendra or state agriculture department for advice for your district.</p>
-<h2>Technical review</h2><p>Technical reviewer: Gafar Laiya, Founder and CEO, Gujarat Bio Organics (sign-off pending). Pages show the date they were last updated.</p>
+<h2>Technical review</h2><p>Technical review: pending. No qualified agronomist has signed off these pages yet, and we will say so here when one does. Pages show the date they were last updated.</p>
 <h2>Contact</h2><p>WhatsApp <a href="{wa('Hello, I grow pomegranate. I have a question:')}" rel="nofollow">{PHONE}</a> or write to <a href="mailto:sales@gujaratbio.com">sales@gujaratbio.com</a>. Gujarat Bio Organics Pvt. Ltd., 110 Shopper's Plaza, Parimal Chowk, Waghawadi Road, Bhavnagar 364002.</p></div>"""
     write("/about/", shell("/about/", "About this site | PomegranateCultivation.com", "Who runs PomegranateCultivation.com, how the guides are sourced and what the site does not do.", body, [("/", "Home")]))
 
