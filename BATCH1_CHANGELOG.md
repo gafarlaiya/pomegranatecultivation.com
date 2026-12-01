@@ -16,7 +16,13 @@ Branch: quality/batch-1-fertilizer-bahar-irrigation. Not merged, not deployed. m
 - Litres table labelled reference only, with limits; ICAR-NRCP calibration method (known run time, 24 h, check 15-20 cm); emitter x L/h run-time formula, worked illustrative example, working calculator plus unit tests; dripper distances labelled as context-specific design guidance; flushing/filter/clogging checklist labelled general practice; stage-wise decision table; FAO vs BIS vs pomegranate evidence vs action table; blanket "pH below 7" rule removed; Barmer survey framed as observational case study; leaching percentage removed (not traceable); ridge-slant kept as qualified; fruit-cracking link.
 
 ## Round 3 (1 Dec 2026)
-- Wilt page ported from the safer Batch 2 version so Batch 1 is safe if merged alone: no formalin, no drench doses, no "cannot be saved"; two separate ICAR-NRCP removal statements (PDF p. 5 item 10; PDF p. 7 item 13) with cause-first caveat.
-- Boron on Fertilizer harmonised (0.2% record vs advisory 2.5 g per litre; relationship not established; no spray schedule). ADVISORY locators: PDF pp. 3 to 4 boron, PDF p. 3 gypsum/MgSO4.
+- Wilt page ported from the safer Batch 2 version so Batch 1 is safe if merged alone: no formalin, no drench doses, no "cannot be saved"; two separate ICAR-NRCP removal statements (PDF p. 6 item 10; PDF p. 7 item 13; item 10 corrected from p. 5 after independent review) with cause-first caveat.
+- Boron on Fertilizer: public 0.2% figure removed (no traceable source); only the advisory 2.5 g per litre statement remains, attributed, with no spray schedule. ADVISORY locators: PDF pp. 3 to 4 boron, PDF p. 3 gypsum/MgSO4.
 - build.py hero image optional; tools/qa_check.py alt check; new tools/regress_check.py (scope and exceptions documented in the file).
 - docs/ETHEPHON_EVIDENCE_REGISTER.md added; research-run-b.md regulatory wording made dated.
+
+## Round 3 independent-review corrections (1 Dec 2026)
+- Wilt item 10 locator PDF p. 5 -> PDF p. 6 (item 13 stays p. 7); regression positive check updated.
+- Public 0.2% boric-acid figure removed from Fertilizer; regression rule added blocking an unverified 0.2% boron rate.
+- Ethephon advisory locator narrowed to PDF p. 5 (internal register only; public Bahar page stays rate-free).
+- Morwal citation unchanged: printed pagination 270 to 276 is correct; the URL filename suffix 280-286 is not article pagination.

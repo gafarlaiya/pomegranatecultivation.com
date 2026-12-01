@@ -18,6 +18,7 @@ RULES = [
  ("bahar page: ethephon rate", r"(ethephon|ethrel)[^.]{0,200}" + DOSE, "pomegranate-bahar"),
  ("bahar page: ml per litre/ml/L at all", r"\bml(\s*per\s*litre|/L)\b", "pomegranate-bahar"),
  ("unsupported three-spray boron schedule", r"three sprays|twice at 30|30-day gaps?|before bud and twice", None),
+ ("unverified 0.2% boric acid rate in public output", r"0\.2\s*%[^.]{0,60}boric|boric[^.]{0,80}0\.2\s*%|boron[^.]{0,80}0\.2\s*%", None),
  ("0.25% presented as equal to the advisory figure", r"2\.5 g per litre\s*\(0\.25%\)", None),
  ("wilt thresholds merged", r"25% canopy loss or dry branches|25% dry branches or canopy loss|more than 25% of (its|the) canopy (wilted|wilting)", None),
  ("stale 'did not re-open' sentence", r"We did not re-open the PDF", None),
@@ -46,7 +47,7 @@ sp = read(ROOT + "/sources.py")
 m = re.search(r"ADVISORY = \{[^\n]*", sp)
 if m and not ("PDF p. 3 (gypsum" in m.group(0) and "p. 1" not in m.group(0).replace("pp. 1", "")): fails.append("ADVISORY locator wrong (gypsum must be PDF p. 3)")
 m = re.search(r"WILT = \{[^\n]*", sp)
-if m and not all(k in m.group(0) for k in ("PDF p. 5, item 10", "PDF p. 7, item 13", "PDF pp. 1 to 2")): fails.append("WILT locators missing")
+if m and not all(k in m.group(0) for k in ("PDF p. 6, item 10", "PDF p. 7, item 13", "PDF pp. 1 to 2")): fails.append("WILT locators missing")
 print(f"regress_check: {len(files)} html files, {len(srcs)} source files, {len(RULES)} rules, positive checks run: {bool(w)}")
 for f in fails: print(" FAIL", f)
 print("REGRESSION OK" if not fails else f"{len(fails)} FAILURES")
