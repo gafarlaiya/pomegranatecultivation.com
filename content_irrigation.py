@@ -49,7 +49,7 @@ SECTIONS = [
 <li><b>Delivery per tree per hour = emitters per tree &times; litres per hour per emitter.</b></li>
 <li><b>Run time in hours = litres wanted per tree &divide; delivery per tree per hour.</b> Multiply by 60 for minutes.</li>
 </ol>
-<p><b>Illustrative example only:</b> if you want 30 litres per tree and each tree has 4 emitters measured at 4 L/h each, the tree gets 16 L/h, so the run time is 30 &divide; 16 = 1.875 hours, about 1 hour 52 minutes. The 30 litres is an example, not a recommendation.</p>
+<p><b>Illustrative example only:</b> if you want 30 litres per tree and each tree has 4 emitters measured at 4 L/h each, the tree gets 16 L/h, so the run time is 30 &divide; 16 = 1.875 hours, which is about 1 hour 53 minutes (112.5 minutes, rounded up by the calculator). The 30 litres is an example, not a recommendation.</p>
 """ + RTFORM + """
 <p>The calculation assumes every emitter delivers what you measured and the pressure is even. Unequal delivery along a lateral means some trees get less than the arithmetic says.</p>
 <h3>Layout changes with tree size, not only age</h3>
@@ -108,7 +108,7 @@ SECTIONS = [
 
 FAQ = [
     ("How much water does a pomegranate plant need per day?", "As a reference, ICAR-NRCP and MANAGE give 2 to 6 litres a day in year 1, and from year 5 about 11 to 34 (Mrig bahar), 6 to 54 (Hasta bahar) or 6 to 70 litres (Ambe bahar) on drip. Your orchard's need depends on soil, weather, canopy, stage and your system, so calibrate it by checking soil moisture at 15 to 20 cm after 24 hours."),
-    ("How do I work out how long to run my drip?", "Divide the litres you want per tree by the litres per hour all of that tree's emitters deliver together, using measured discharge. For example, 30 litres with 4 emitters of 4 L/h each is 30 divided by 16, about 1 hour 52 minutes. That example is illustrative only."),
+    ("How do I work out how long to run my drip?", "Divide the litres you want per tree by the litres per hour all of that tree's emitters deliver together, using measured discharge. For example, 30 litres with 4 emitters of 4 L/h each is 30 divided by 16, which is 1.875 hours or about 1 hour 53 minutes. That example is illustrative only."),
     ("How many drippers per plant?", "ICAR-NRCP prints 1 to 2 drippers of 4 litres per hour in years 1 and 2, four in years 3 and 4, and up to six from year 5. The right number follows the canopy and root spread of your trees, not only age."),
     ("How far from the trunk should drippers be?", "The MANAGE and ICAR-NRCP book gives 30 to 45 cm in years 1 and 2 and 60 to 100 cm for bearing trees. Treat these as design guidance to adjust for your soil and tree size."),
     ("How long to stop water for flowering?", "There is no fixed number. The documents give different lengths by soil, and stress should be watched, not timed. See the bahar guide."),
