@@ -34,7 +34,7 @@ SECTIONS = [
 ("manage", "What the institutions advise, and how to use it", """
 <p>The items below are paraphrased from the ICAR-NRCP wilt document (""" + ev("official") + """; page numbers are PDF page numbers). Treat each as guidance to discuss with your KVK, not as a protocol.</p>
 """ + table(["Item", "What the document says", "Our caution"], [
-    ["Removal guidance, statement 1 (PDF p. 5, item 10)", "Plants showing more than 25% dry branches, or completely dead plants, should be removed and burnt.", "A source statement about dry branches and dead plants. It is not a rule for yellowing or drooping from other causes."],
+    ["Removal guidance, statement 1 (PDF p. 6, item 10)", "Plants showing more than 25% dry branches, or completely dead plants, should be removed and burnt.", "A source statement about dry branches and dead plants. It is not a rule for yellowing or drooping from other causes."],
     ["Removal guidance, statement 2 (PDF p. 7, item 13)", "Plants with more than 25% canopy loss should preferably be uprooted and burnt for better wilt management.", "A different measure (canopy loss, not dry branches) and a softer action (preferably). Do not read it as the same rule as statement 1."],
     ["Cause first (PDF pp. 1 to 2; item 6)", "The document says to pinpoint the cause from symptoms before control measures, because nutrient deficiencies or toxicities and irrigation errors, including blocked drippers, can also cause yellowing or drying.", "Get the cause confirmed by a suitable SAU or ICAR laboratory when uncertain, before any irreversible removal."],
     ["Isolation trench", "Dig a trench 3 to 4 feet deep around an infected patch to cut root contact.", "Stated in the document; cost and soil suitability are your decision."],
