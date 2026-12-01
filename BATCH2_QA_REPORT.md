@@ -15,3 +15,9 @@ Held below 80 until review and verification.
 
 ## Confirmation
 main and production were not touched; nothing was deployed. Batch 2 is committed only on quality/batch-2-disease-pest-disorders.
+
+## Independent review round 1 (1 Dec 2026): changes made
+- C1 wilt: ">25% canopy loss or dry branches should preferably be uprooted and burnt" replaces "cannot be saved" in the quick answer, table and FAQ; cause-first caveat added. Source record updated (reviewer re-opened the PDF; page locators still to be added by the editor).
+- C2/C3 carried in from Batch 1 (merged into this branch). Cracking page boron text now states the 2.5 g/L advisory figure with its stages, notes the separate 0.2% reference, and gives no spray plan.
+- Added automated alt-text check to tools/qa_check.py.
+Still open: regulatory checks (ethephon, copper products, bronopol, fluensulfone, fluopyram, Bordeaux and disinfectant strengths), browser and mobile tests, link clicks, expert review, re-scoring. Status remains QA PENDING.

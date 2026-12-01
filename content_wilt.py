@@ -10,7 +10,7 @@ DESC = "Wilt is a complex, not one disease. How to tell Ceratocystis wilt from l
 QUICK = ("Wilt, called mar rog, is not one disease. ICAR-NRCP describes a complex in which Ceratocystis fimbriata causes the true wilt, with other fungi, root-knot nematodes and shot-hole borers adding to the damage. "
          "Many things that make a tree yellow and droop are not wilt: waterlogging, salty water, a collar rot or a stem borer can look alike. "
          "So confirm the cause with your KVK or a plant pathologist before you remove a tree or start a treatment. "
-         "The ICAR-NRCP wilt document says a tree with more than 25% canopy wilted cannot be saved; we have not verified that threshold ourselves. "
+         "The ICAR-NRCP wilt document advises that plants with more than 25% canopy loss or dry branches should preferably be uprooted and burnt, after the cause has been identified; this is guidance for confirmed wilt, not a threshold for every kind of yellowing or decline. "
          "This page publishes no pit-treatment chemical, dose or method: the drench and pit chemicals in institutional advisories had no pomegranate label in the list we read, and some are hazardous.")
 
 SECTIONS = [
@@ -34,7 +34,7 @@ SECTIONS = [
 ("manage", "What the institutions advise, and how to use it", """
 <p>The items below are paraphrased from the ICAR-NRCP wilt document (""" + ev("official") + """). We did not re-open the PDF for this release. Treat each as an instruction to discuss with your KVK, not as a protocol.</p>
 """ + table(["Item", "What the document says", "Our caution"], [
-    ["Triage rule", "A tree with more than 25% of its canopy wilted cannot be recovered; uproot and burn it.", "Not verified by us. A wrong diagnosis (for example a waterlogged or borer-damaged tree) would mean losing a recoverable tree. Get the cause confirmed first."],
+    ["Removal guidance", "Plants with more than 25% canopy loss or dry branches should preferably be uprooted and burnt, and completely dead plants removed and burnt. The document stresses finding the cause first, because drying can also come from nutrient problems, toxicities or irrigation errors.", "Source-specific guidance for confirmed wilt, not a universal threshold. A wrong diagnosis (for example a waterlogged or borer-damaged tree) could mean losing a recoverable tree. Get the cause confirmed by a suitable SAU or ICAR laboratory when uncertain."],
     ["Isolation trench", "Dig a trench 3 to 4 feet deep around an infected patch to cut root contact.", "Stated in the document; cost and soil suitability are your decision."],
     ["Pit solarisation or sun exposure", "Leave the pit exposed to sun for several weeks, or solarise under transparent polythene, then refill with fresh soil before replanting.", "Durations are in the original document and were not re-checked here."],
     ["Planting material", "Use certified tissue-culture plants; do not plant straight into the old pit.", "Certification reduces risk; it does not guarantee a plant free of disease."],
@@ -53,7 +53,7 @@ SECTIONS = [
 FAQ = [
     ("What is mar rog in pomegranate?", "It is the wilt complex: Ceratocystis fimbriata wilt together with Fusarium, collar-rot fungi, root-knot nematodes and shot-hole borer, according to ICAR-NRCP."),
     ("How do I know it is Ceratocystis wilt?", "ICAR-NRCP describes dark grey-brown to black starburst discolouration and an alcohol-like smell in cut wood. Because other causes look similar, get a lab or KVK to confirm."),
-    ("Can a wilted pomegranate tree be saved?", "The ICAR-NRCP document says a tree with more than 25% canopy wilted cannot be recovered. We have not verified that, so confirm the cause before removing a tree."),
+    ("Can a wilted pomegranate tree be saved?", "ICAR-NRCP advises that plants with more than 25% canopy loss or dry branches should preferably be uprooted and burnt, once wilt is confirmed. Drying can also come from nutrient problems, toxicities or irrigation errors, so confirm the cause first."),
     ("What chemical should I put in the pit?", "This page does not give one. The pit chemical in institutional advisories is hazardous and we have not verified a current label or safe method. Ask your department of agriculture."),
     ("Can I replant in the same pit?", "Not without advice. ICAR-NRCP describes sun exposure or solarisation, fresh soil and certified plants."),
     ("Does waterlogging cause wilt?", "Waterlogging can kill roots by itself, and it also favours soil pathogens. Good drainage and raised beds are advised on heavy soil."),

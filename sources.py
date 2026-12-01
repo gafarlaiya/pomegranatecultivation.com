@@ -23,7 +23,7 @@ def with_locator(src, loc=None, **kw):
     return d
 
 # ---- Batch 2 additions (URLs from docs/research-run-b.md) ----
-WILT = {"label": "ICAR-NRCP (2026). Wilt Disease Management", "url": "https://nrcpomegranate.in/wp-content/uploads/2026/02/59.-Wilt-Disease-Management.pdf", "type": "official", "note": "page numbers quoted in our research file; document not re-opened for this release"}
+WILT = {"label": "ICAR-NRCP (2026). Wilt Disease Management", "url": "https://nrcpomegranate.in/wp-content/uploads/2026/02/59.-Wilt-Disease-Management.pdf", "type": "official", "note": "re-opened by an independent reviewer on 1 Dec 2026, who supports the differential-diagnosis and \"preferably uproot\" wording; exact page locators still to be added by the editor"}
 MESTA = {"label": "Mesta et al. (2022). The Pharma Innovation Journal 11(5):2495 to 2499 (UHS Bagalkot wilt modules)", "url": "https://www.thepharmajournal.com/archives/2022/vol11issue5/PartAD/11-5-50-541.pdf", "type": "trial", "note": "one trial, one location, 2020 to 2021"}
 NAVYASHREE = {"label": "Navyashree et al. (2022). The Pharma Innovation Journal 11(4)", "url": "https://www.thepharmajournal.com/archives/?year=2022&vol=11&issue=4&ArticleId=12314", "type": "trial"}
 RADHIKA = {"label": "Radhika et al. (2022). The Pharma Innovation Journal 11(12)", "url": "https://www.thepharmajournal.com/archives/?year=2022&vol=11&issue=12&ArticleId=17769", "type": "trial"}
