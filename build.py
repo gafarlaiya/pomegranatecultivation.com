@@ -11,6 +11,7 @@ WA = "919978791167"
 PHONE = "+91 99787 91167"
 TODAY = "2026-11-30"
 LIVE = True
+GTM_ID = "GTM-K8SZ739P"
 esc = html.escape
 SITEMAP = []
 
@@ -50,7 +51,7 @@ def shell(path, title, desc, body, crumbs=None, live=True, schemas=None, scripts
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:site_name" content="PomegranateCultivation.com"><meta property="og:locale" content="en_IN">{og_img}
 <meta name="theme-color" content="#5E1423"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}"><link rel="stylesheet" href="/styles.css?v={TODAY}">{ld}
+<script src="/gtm-init.js" async></script><link rel="stylesheet" href="{fonts}"><link rel="stylesheet" href="/styles.css?v={TODAY}">{ld}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="container"><a class="brand" href="/">{LOGO}PomegranateCultivation.com</a><nav class="nav" aria-label="Main">{nav}</nav></div></header>
@@ -136,6 +137,7 @@ if __name__ == "__main__":
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(DIST, "img", f))
     open(os.path.join(DIST, "icon.svg"), "w").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("<svg ", '<svg width="64" height="64" ', 1))
     open(os.path.join(DIST, "5b01c0b2c3da491ca8bc0515be60c029.txt"), "w").write("5b01c0b2c3da491ca8bc0515be60c029")
+    open(os.path.join(DIST, "gtm-init.js"), "w").write("window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=%s';document.head.appendChild(s);\n" % GTM_ID)
     home()
     about()
     for a in ARTICLES:
@@ -147,8 +149,8 @@ if __name__ == "__main__":
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in SITEMAP) + "</urlset>\n"
     open(os.path.join(DIST, "sitemap.xml"), "w").write(sm)
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    csp = "; ".join(["default-src 'self'", "script-src 'self'", "style-src 'self' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com", "img-src 'self' data:",
-                     "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"])
+    csp = "; ".join(["default-src 'self'", "script-src 'self' https://www.googletagmanager.com", "style-src 'self' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com", "img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+                     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"])
     hdr = ["/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin", "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
            "  X-Frame-Options: DENY", "  Permissions-Policy: camera=(), microphone=(), geolocation=()", "  Content-Security-Policy: " + csp,
            "/styles.css", "  Cache-Control: public, max-age=86400", "/calc.js", "  Cache-Control: public, max-age=86400", "/calc-ui.js", "  Cache-Control: public, max-age=86400",
