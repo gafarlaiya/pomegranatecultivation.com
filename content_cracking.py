@@ -1,75 +1,86 @@
-from article import table, callout, steps, checks, cards
+from article import table, callout, steps, checks, cards, ev, chem_note
+import sources as S
 
 PATH = "/fruit-cracking/"
+UPDATED = "1 December 2026"
 KICKER = "Fruit quality guide"
-H1 = "Pomegranate Fruit Cracking: Causes, Prevention and What Does Not Work"
+H1 = "Pomegranate Fruit Cracking: Causes, Prevention and What Is Not Proven"
 TITLE = "Pomegranate Fruit Cracking: Causes and Prevention"
-DESC = "Why pomegranate fruit splits, how even drip irrigation, boron, calcium, mulch and bagging reduce cracking, and why late anti-cracking tonics do not work."
-IMG = ("pomegranate-single-fruit-on-tree", "Intact red pomegranate on a tree", "An intact fruit on the tree. Cracking is mostly a water and weather problem, so prevention starts before fruit sets.")
-IMG_WH = (675, 900)
-QUICK = ("Fruit cracking costs 25 to 60% of the crop in arid and semi-arid orchards. The main trigger is irregular soil moisture: soil dries, the rind hardens, then rain or heavy irrigation swells the arils and splits it. "
-         "Hot dry days with cool humid nights, low boron and calcium, sunburn and thrips scars, and soft-rind varieties add to it. "
-         "ICAR-CIAH and ICAR-NRCP point to even drip scheduling and mulch first, then calcium and boron nutrition, and fruit bags and windbreaks. "
-         "Once the rind has hardened and micro-cracks have started, no spray reverses it, and unregistered growth regulators have no pomegranate label.")
+DESC = "Why pomegranate fruit splits, how physiological cracking differs from blight, which causes have evidence, and what to manage first."
+QUICK = ("ICAR-CIAH reports fruit cracking costing 25 to 60% of the crop in arid and semi-arid orchards. The main trigger described is irregular soil moisture: the soil dries, the rind hardens, then rain or heavy irrigation swells the arils and splits it. "
+         "Temperature and humidity swings, boron and calcium shortage, sunburn or thrips scars and variety are also listed, with different strengths of evidence. "
+         "Cracking without spots is physiological; splits that follow oily spots are bacterial blight, which is a different problem. "
+         "Manage water first, then check nutrients by test, then protect the fruit. Once a rind has hardened and cracked, no spray reverses it, and unregistered growth regulators have no pomegranate label.")
 
 SECTIONS = [
-("why", "Why fruit cracks", """
-""" + cards([
-    ("Main cause", "Moisture swings", "When soil dries during fruit growth the rind loses elasticity. Sudden rain or a heavy irrigation makes the arils swell quickly and the rigid rind splits."),
-    ("Weather", "Hot days, cool humid nights", "Days above 38 to 40 degrees with humidity below 30%, followed by cool humid nights, cause micro-fissures. It is worst in Mrig bahar in Rajasthan and Gujarat (November to January) and in Hasta bahar in Maharashtra (February to April)."),
-    ("Nutrition", "Low boron or calcium", "Boron helps cell-wall pectin and sugar movement. Calcium strengthens the middle lamella of the rind. A shortage makes the rind brittle."),
-    ("Injury", "Sunburn, thrips scars, blight spots", "Sunburnt, thrips-scarred or telya-spotted rind patches are weak points where splitting starts."),
-    ("Variety", "Soft or thin rind types", "Jalore Seedless, Ganesh and Dholka crack more readily under irregular moisture. Bhagwa and Phule Bhagwa Super show moderate tolerance under uniform drip."),
-]) + """
-<p>Cracking from blight looks different. Telya fruit has raised dark oily spots with L- or Y-shaped cracks, while moisture cracks are plain splits in a clean rind. See the <a href="/bacterial-blight/">bacterial blight guide</a> if you see spots.</p>"""),
-("prevent", "What works, with the evidence", """
-""" + table(["Practice", "Evidence status", "Basis"], [
-    ["Uniform drip scheduling that matches water use by plant age and bahar (about 2 to 70 litres per tree per day) and avoids dry-then-wet shocks", "Official recommendation; the main control", "ICAR-NRCP and MANAGE (2022); ICAR-CIAH (2018)"],
-    ["Organic mulch (crop residue or straw) in the basin to buffer soil moisture and root temperature", "Official recommendation", "ICAR-CIAH (2018)"],
-    ["Calcium and boron: soil gypsum 1.14 kg per tree with magnesium sulphate 300 g per tree; foliar boric acid 0.2 to 0.25%, calcium, or a chelated micronutrient mix at 3 g per litre", "Official recommendation and peer-reviewed trial", "ICAR-NRCP advisory (Dec 2023 to Jan 2024); Pavhane et al. (2022)"],
-    ["Fruit bagging with butter-paper or polypropylene non-woven bags, and windbreaks", "Official recommendation; buffers surface temperature and humidity swings", "ICAR-NRCP FAQ (2018); ICAR-CIAH (2018)"],
-    ["A single late spray of an unregistered growth regulator or a proprietary anti-cracking tonic after cracking has started", "Not verified, unproven. GA3 and NAA have no pomegranate label", "CIB&RC PGR list as read for the research file"],
-]) + """
-<p>Boric acid sprays in ICAR-NRCP's programme are three sprays: one before bud, then two at 30-day gaps after fruit set, at 2.5 g per litre (0.25%). It pairs foliar boron with soil gypsum to reduce cracking of young fruit. Boron has a narrow safe margin, so measure carefully.</p>"""),
-("irrigation", "Irrigation after fruit set", """
-<p>Water behaviour is the single most useful thing to fix. In an abstract cited by the research file, a 5-day irrigation interval on light soil gave 21.3% cracked fruit. Match drip to the daily table in the <a href="/pomegranate-irrigation/">irrigation guide</a>, check soil moisture by hand at 15 to 20 cm, and avoid long gaps. If rain is forecast after a dry spell, do not irrigate heavily just before it. On light soil, shorter and more frequent irrigations are safer than long gaps followed by a flood.</p>""" + callout("tip", "Keep records", "Note the date each time cracking appears, together with the last irrigation and the last rain. In two seasons you will see your own pattern, which is more useful than a general rule.")),
-("sun", "Sunburn, hail, wind and cold: protecting the rind", """
-""" + table(["Stress", "What happens", "Protection in the sources"], [
-    ["Sunburn", "Leathery brown-black patches on the sun-facing cheek, then secondary rot. Ambe fruit in April to May and Hasta fruit in March to April are exposed.", "Bag fruit after thinning (60 to 75 days after set); kaolin spray at 5% (50 g per litre) at the start of summer heat, then 2.5%; 30 to 50% shade net in extreme heat belts"],
-    ["Hail", "Bruises bark and fruit and triggers telya. Peak in March in the Deccan, Himachal and Rajasthan.", "Anti-hail nets in hail belts; a protective copper spray and Bordeaux paste on bark wounds afterwards"],
-    ["Hot dry wind", "Raises transpiration, scars fruit on thorns, dries flowers", "Two to three rows of tall windbreaks such as casuarina, grevillea, subabul or sesbania; 3 to 4 stems on each tree"],
-    ["Cold and frost", "Below 2 degrees Celsius freezes tender shoots and can crack rinds in north India", "Light evening drip before a frost night; smoke; avoid tender flush in December to January in frost districts"],
-]) ),
-("steps", "A prevention calendar", """
+("which", "First: is it physiological cracking or blight?", """
+""" + table(["Feature", "Physiological cracking", "Bacterial blight (telya) cracks"], [
+    ["Rind before splitting", "Clean", "Raised dark oily spots first"],
+    ["Shape of split", "Plain splits, often at the stem end or along the fruit", "L- or Y-shaped cracks through spotted areas"],
+    ["Elsewhere on the tree", "Usually nothing", "Oily spots on leaves and cankers on twigs"],
+    ["Link to weather", "Dry spell followed by rain or heavy irrigation; hot days and cool humid nights", "Warm humid weather with rain"],
+    ["Where to read next", "This page", "<a href='/bacterial-blight/'>Bacterial blight guide</a>"],
+]) + "<p>Hail and sunburn can open rind and mimic either. If you are unsure, photograph the fruit and ask your KVK.</p>"),
+("why", "Causes and how strong the evidence is", """
+""" + table(["Cause", "What the sources say", "Evidence we hold", "Limits"], [
+    ["Irregular soil moisture", "Dry soil hardens the rind; sudden rain or heavy irrigation swells the arils and splits it (ICAR-CIAH 2018).", ev("official") + " One trial abstract recorded 21.3% cracked fruit with a 5-day interval on light soil (Marathe et al., abstract only).", "The trial figure is one result in one soil, not a rule."],
+    ["Temperature and humidity swings", "Hot dry days above about 38 to 40 degrees with low humidity, then cool humid nights, are said to cause micro-fissures.", ev("official"), "No trial in our files tests this."],
+    ["Low boron or calcium", "Boron and calcium are described as helping rind strength.", ev("official") + " A Pavhane et al. (2022) trial abstract is cited for calcium and boron.", "Abstract only; effect size not established; narrow margin for boron."],
+    ["Sunburn, thrips scars, blight spots", "Injured rind patches are weak points where splitting starts.", ev("official"), "Plausible and consistent, but not quantified here."],
+    ["Variety and rind", "Soft or thin rind types are said to crack more readily.", ev("official"), "Our sources conflict on Jalore Seedless (see below)."],
+]) + callout("warn", "A conflict we have not resolved", "ICAR-CIAH (as recorded in our research) lists Jalore Seedless among the cultivars that crack more readily under irregular moisture in one place, and as showing the least cracking in the arid zone in another. We cannot tell which statement is right from the files we hold. Do not choose or avoid a variety on cracking evidence alone.")),
+("order", "What to manage first", """
 """ + steps([
-    ("Before flowering", "Correct boron and calcium shortage with the basal and foliar programme in the fertilizer guide. Set up drip and mulch."),
-    ("Fruit set to 60 days", "Keep irrigation even. Thin to the crop load for the tree's age. Control thrips, which scar the rind."),
-    ("60 to 120 days", "Bag fruit, spray calcium or boron as planned, and watch weather forecasts."),
-    ("Last 30 days", "Do not let soil dry out and then flood. Keep drains open. Pick on time and collect cracked fruit, which attracts fruit flies and rots."),
-]) + "<p>Cracked fruit that is picked early can still be sold at a lower grade, but it is a door for post-harvest rots, so handle it separately from clean fruit.</p>"),
+    ("1. Water and soil moisture", "Even moisture during fruit growth is the first control in the sources. Check soil moisture in the root zone, use mulch, and keep drains open. See the <a href='/pomegranate-irrigation/'>irrigation guide</a> for how to set your own run time."),
+    ("2. Test before adding boron or calcium", "Take leaf and soil tests and look at your irrigation water. Add boron or calcium only where a test or clear symptoms point to a shortage."),
+    ("3. Protect the fruit", "ICAR-NRCP and ICAR-CIAH list bagging, windbreaks and shade net to buffer heat and wind. See the table below."),
+    ("4. Nutrient sprays as a supporting measure", "Foliar calcium or boron is a supporting step, not a rescue. They cannot repair a rind that has already hardened and cracked."),
+]) + """
+<p><b>Soil gypsum and magnesium sulphate.</b> The ICAR-NRCP bimonthly advisory (Dec 2023 to Jan 2024) lists soil gypsum at 1.14 kg per tree with magnesium sulphate at 300 g per tree for cracking (""" + ev("official") + """). Calcium and magnesium need depends on your soil test and water, so treat the figures as the institution's reference, not your dose.</p>
+<p><b>Boron.</b> Our sources do not agree on a spray strength: two figures that differ slightly appear in the material we hold (about 0.2% and about 0.25% boric acid). Because we cannot settle this, no boron spray rate is given here. Boron has a narrow margin between enough and toxic, so test first and follow ICAR-NRCP's current advisory.</p>"""),
+("sun", "Sunburn, hail, wind and cold: protecting the rind", """
+""" + table(["Stress", "What the sources say happens", "Protection listed in the sources"], [
+    ["Sunburn", "Leathery brown-black patches on the sun-facing side, then secondary rot. Ambe fruit in April to May and Hasta fruit in March to April are exposed.", "Bagging after thinning; 30 to 50% shade net in extreme heat; kaolin particle-film sprays are listed in the ICAR-NRCP FAQ, but we do not give a strength or schedule because we have not verified them or their registration status."],
+    ["Hail", "Bruises bark and fruit, and ICAR-NRCP links hail to telya outbreaks.", "Anti-hail nets in hail belts; a protective copper spray and Bordeaux paste on bark wounds per the ICAR-NRCP advisory. Use any spray according to the current label."],
+    ["Hot dry wind", "Raises water loss, scars fruit on thorns and dries flowers.", "Two to three rows of tall windbreaks; keep several stems per tree (ICAR-CIAH)."],
+    ["Cold and frost", "Temperatures below about 2 degrees Celsius damage tender shoots and can crack rinds in north India.", "Light evening irrigation before a frost night; smoke; avoid tender flush in frost districts (NRAA, ICAR-CIAH)."],
+]) ),
+("log", "Observation log: find your own pattern", """
+<p>A simple record turns a general rule into one that fits your orchard. For each cracking event, note:</p>
+""" + checks([
+    "Date, variety, bahar and fruit age.",
+    "Last irrigation, its length, and the last rain before the first split.",
+    "Soil moisture at 15 to 20 cm if you checked it.",
+    "Where on the fruit and the tree the splits are (sun side, top, inner canopy), and whether fruit were bagged.",
+    "Whether the rind was clean before it split, or spotted, scarred or sunburnt.",
+    "Maximum and minimum temperature and humidity in the week before.",
+    "Share of fruit affected in a counted sample, for example 50 fruits from several trees.",
+]) + "<p>Two seasons of this will show whether water, weather or rind injury is your main driver.</p>"),
 ("loss", "How serious is it?", """
-<p>The research file puts cracking losses at 25 to 60% in arid belts, which is why this page treats it as a water and weather problem before anything else. A tonic costs money every season and does not repair a hardened rind. A drip controller, mulch and a few days' attention to rain forecasts usually cost less and work earlier. Where a tonic is sold on a promise of anti-cracking, ask for an independent controlled trial on pomegranate in India and a pomegranate label before paying.</p>"""),
+<p>ICAR-CIAH reports 25 to 60% loss in arid and semi-arid belts (""" + ev("official") + """). Your own loss may be far lower or higher, which is why the observation log matters. A tonic costs money every season and does not repair a hardened rind. Where a product is sold on an anti-cracking promise, ask for an independent trial on pomegranate in India and a pomegranate label before paying.</p>
+""" + chem_note("Growth regulators such as GA3 or NAA have no pomegranate label in the CIB&RC plant-growth-regulator list we read (30 September 2026). Do not use them to prevent cracking.")),
 ]
 
 FAQ = [
-    ("Why do pomegranate fruits crack?", "Mostly because soil moisture swings: a dry spell hardens the rind and sudden rain or heavy irrigation swells the arils. Heat, low boron and calcium, sunburn and soft-rind varieties add to it."),
-    ("How do I stop pomegranate fruit cracking?", "Keep drip irrigation even, mulch the basin, correct calcium and boron, bag fruit and use windbreaks. ICAR-CIAH and ICAR-NRCP list these."),
-    ("Which spray prevents cracking?", "Boron and calcium nutrition help the rind. A late spray of an unregistered growth regulator or tonic after cracking starts is not verified and does not reverse it."),
-    ("Does boron reduce cracking?", "ICAR-NRCP pairs foliar boric acid at 2.5 g per litre, three sprays, with soil gypsum to reduce young-fruit cracking."),
-    ("Which varieties crack the most?", "Soft or thin-rind types like Ganesh, Dholka and Jalore Seedless under irregular moisture. Jalore Seedless showed the least cracking in the arid zone in an ICAR-CIAH report."),
-    ("Is cracking worse in some bahars?", "Yes. Hot dry days with cool humid nights are risky in Mrig bahar (November to January) in Rajasthan and Gujarat and in Hasta bahar (February to April) in Maharashtra."),
-    ("How much crop is lost to cracking?", "25 to 60% in arid and semi-arid belts, according to ICAR-CIAH."),
-    ("Does fruit bagging help?", "ICAR-NRCP and ICAR-CIAH list bagging and windbreaks to buffer temperature and humidity swings, and bagging also reduces sunburn and thrips."),
+    ("Why do pomegranate fruits crack?", "ICAR-CIAH describes moisture swings as the main trigger: a dry spell hardens the rind and sudden rain or heavy irrigation swells the arils. Heat, low boron or calcium, sunburn and variety are also listed."),
+    ("How do I tell cracking from bacterial blight?", "Physiological cracks split a clean rind. Blight cracks are L- or Y-shaped and follow raised, oily dark spots, with spots also on leaves and twigs."),
+    ("How do I stop pomegranate fruit cracking?", "The sources list even irrigation, mulch, drainage, nutrient correction by test, bagging and windbreaks. Start with water."),
+    ("Which spray prevents cracking?", "No spray reverses a hardened rind. Boron and calcium are supporting measures if a shortage is shown, and unregistered growth regulators should not be used."),
+    ("Does boron reduce cracking?", "ICAR-NRCP advisories include boron, but our sources disagree on the spray strength, so we give none. Boron has a narrow safe margin, so test first."),
+    ("Which varieties crack the most?", "Our sources conflict. Soft or thin rind types are said to crack more, but Jalore Seedless is listed both ways. Do not choose on this alone."),
+    ("Is cracking worse in some bahars?", "ICAR-CIAH links risk to hot dry days with cool humid nights, which can fall in different bahars by region."),
+    ("How much crop is lost to cracking?", "25 to 60% in arid and semi-arid belts, according to ICAR-CIAH. Your orchard may differ."),
+    ("Does fruit bagging help?", "ICAR-NRCP and ICAR-CIAH list bagging and windbreaks to buffer temperature and humidity swings. We hold no controlled trial for bagging."),
 ]
 PAS = ["pomegranate fruit cracking", "anar fal fatna", "pomegranate cracking remedy", "pomegranate boron spray", "pomegranate fruit splitting", "calcium for pomegranate", "pomegranate sunburn", "anar fal tadakna"]
-RELATED = [("/pomegranate-irrigation/", "Irrigation guide", "The main control."), ("/pomegranate-fertilizer/", "Fertilizer guide", "Boron and calcium doses."), ("/pomegranate-varieties/", "Varieties", "Rind and cracking tendency.")]
+RELATED = [("/pomegranate-irrigation/", "Irrigation guide", "The main control."), ("/bacterial-blight/", "Bacterial blight", "When cracks follow spots."), ("/pomegranate-varieties/", "Varieties", "Rind and cracking tendency.")]
 SOURCES = [
-    "ICAR-CIAH Bikaner (2018). Pomegranate, Technical Bulletin No. 65, pp. 12 and 25.",
-    "MANAGE and ICAR-NRCP (2022). High-tech Pomegranate Production Practices, pp. 26 to 28, 36 to 37.",
-    "ICAR-NRCP. Bimonthly Advisory for Bearing Pomegranate Orchards, Dec 2023 to Jan 2024, pp. 1 and 3.",
-    "ICAR-NRCP. Frequently Asked Questions on Pomegranate (2018).",
-    "Pavhane et al. (2022). The Pharma Innovation Journal 11(1):124 to 128.",
-    "Marathe et al. (2018). Irrigation frequency in light soils (abstract); Kumar et al. (2019) Fruits 74(4).",
-    "NRAA and PMFBY (2022). Compendium, pp. 26 to 30 (hail and frost).",
-    "CIB&RC. Major Uses of Pesticides: PGRs, as read for the research file. Check the live list.",
+    S.with_locator(S.CIAH, "pp. 12 and 25"),
+    S.with_locator(S.MANAGE, "pp. 26 to 28, 36 to 37 (as recorded in our research file)"),
+    S.with_locator(S.ADVISORY, "pp. 1 and 3"),
+    S.FAQ,
+    S.PAVHANE,
+    S.MARATHE,
+    S.NRAA,
+    S.PPQS_PGR,
 ]

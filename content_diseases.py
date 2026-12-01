@@ -1,89 +1,110 @@
-from article import table, callout, steps, checks, cards
+from article import table, callout, steps, checks, cards, ev, chem_note
+import sources as S
 
 PATH = "/pomegranate-diseases/"
+UPDATED = "1 December 2026"
 KICKER = "Disease and pest clinic"
 H1 = "Pomegranate Diseases and Pests: Identify the Problem Before You Spray"
 TITLE = "Pomegranate Diseases and Pests: Symptoms and Management"
-DESC = "Bacterial blight, wilt, fungal fruit rots, nematodes and the main pomegranate pests: symptoms, look-alikes, cultural control and what to check before any chemical."
-IMG = ("pomegranate-fruit-cluster-orchard-farm-photo", "Pomegranate fruit cluster hanging in an orchard", "Fruit in an orchard. Photo: Gujarat Bio Organics farm visit.")
+DESC = "A triage page for pomegranate problems: symptom table with look-alikes, the main diseases and pests, integrated management, and what to check before any chemical."
+IMG = ("pomegranate-fruit-cluster-orchard-farm-photo", "Healthy pomegranate fruit cluster hanging in an orchard", "Healthy fruit in an orchard (Gujarat Bio Organics farm visit). Not a symptom reference.")
 IMG_WH = (774, 1032)
-QUICK = ("Four disease groups cause most losses in Indian pomegranate: bacterial blight (telya), the wilt complex (mar rog), fungal fruit rots and leaf spots, and root-knot nematodes. "
-         "Most can be limited with the same habits: the right bahar, a proper rest, clean tools, certified plants, good drainage and bagging fruit. "
-         "Chemicals are the last step and must carry a pomegranate label. The research behind this site found many older sprays banned, unregistered or linked to export rejections, so never copy an old spray chart. Use this page to identify the problem, then go to the full guide.")
+QUICK = ("Identify the problem before you treat it. Four disease groups are described by ICAR-NRCP as causing the main losses: bacterial blight (telya), the wilt complex (mar rog), fungal fruit rots and leaf spots, and root-knot nematodes. "
+         "Pests such as fruit borer, thrips, mealybugs and fruit-piercing moths add to them. Many problems look alike, and several are not diseases at all (splitting from moisture swings, sunburn, nutrient shortage, salty water). "
+         "The sources favour prevention first: the right bahar, a proper rest, clean tools, certified plants, drainage and sanitation. "
+         "This page gives no spray doses. Any pesticide must carry a current pomegranate label from the CIB&RC; older spray charts contain banned molecules, so do not copy them.")
 
 SECTIONS = [
-("map", "Find your problem", """
-""" + table(["What you see", "Most likely cause", "Go to"], [
-    ["Oily leaf spots, black twig cankers, L- or Y-shaped fruit cracks", "Bacterial blight (telya)", "<a href='/bacterial-blight/'>Bacterial blight guide</a>"],
-    ["Branch or whole tree yellows and dries fast; black starburst in the wood", "Ceratocystis wilt and the wilt complex", "<a href='/pomegranate-wilt/'>Wilt guide</a>"],
-    ["Fruit splits open without oily spots", "Moisture swings, low boron or calcium, heat", "<a href='/fruit-cracking/'>Fruit cracking guide</a>"],
-    ["Sunken dark spots with pink spore masses, fruit rots in a week", "Anthracnose (Colletotrichum)", "Below"],
-    ["Yellowing and tip burn, no wood discolouration", "Iron, zinc or magnesium shortage or salty water", "<a href='/pomegranate-fertilizer/'>Fertilizer guide</a>, <a href='/pomegranate-irrigation/'>irrigation guide</a>"],
-    ["Galls on feeder roots, stunting", "Root-knot nematode", "Below"],
-    ["Small holes in fruit, droppings at the calyx", "Fruit borer (anar butterfly)", "Below"],
-]) + "<p>Photograph the problem on leaf, stem, fruit and root and show it to a KVK or ICAR-NRCP Solapur. Guessing from one symptom is the commonest cause of wasted spray.</p>"),
+("triage", "Identify before treating", """
+<p>A wrong diagnosis wastes money and can harm export eligibility, because every spray leaves a residue record. Before you treat anything:</p>
+""" + steps([
+    ("Look at the whole tree", "Note which part is affected: leaves, twigs, fruit, collar or roots. Note when it started and what the weather did before it."),
+    ("Photograph it", "Take clear pictures of the symptom on leaf, twig, fruit and cut wood, with a coin or ruler for scale."),
+    ("Cut and look inside", "Cut an affected fruit or twig and look inside. A split root or stem often tells more than the canopy."),
+    ("Ask a person who can confirm", "Show the photographs and a sample to your KVK, a State Agriculture University or ICAR-NRCP Solapur. Look-alikes are common."),
+    ("Check the label before any spray", "If treatment is advised, confirm the product is registered for pomegranate and the pest, and count back the pre-harvest interval."),
+]) ),
+("map", "Symptom table: what you see, what it may be, what else it may be", """
+""" + table(["What you see", "Most likely cause in the sources", "Look-alikes", "Go to"], [
+    ["Oily leaf spots, dark twig cankers, raised fruit spots with L or Y cracks", "Bacterial blight (telya)", "Alternaria, Cercospora, anthracnose spots; hail injury", "<a href='/bacterial-blight/'>Blight guide</a>"],
+    ["Branch or whole tree yellows and dries; starburst in the wood", "Ceratocystis wilt or another wilt-complex fungus", "Waterlogging, collar rot, borer, nematodes, salty water", "<a href='/pomegranate-wilt/'>Wilt guide</a>"],
+    ["Fruit splits open, clean rind, no spots", "Physiological cracking (moisture and weather)", "Telya cracks, which follow spots", "<a href='/fruit-cracking/'>Cracking guide</a>"],
+    ["Sunken dark spots, pink spore masses, rot within days", "Anthracnose (Colletotrichum)", "Alternaria, Phytophthora rot", "Below"],
+    ["Yellow leaves, tip burn, no wood discolouration", "Iron, zinc or magnesium shortage or salty water", "Early wilt, waterlogging", "<a href='/pomegranate-fertilizer/'>Fertilizer</a> and <a href='/pomegranate-irrigation/'>irrigation</a> guides"],
+    ["Galls on feeder roots, stunting", "Root-knot nematode", "Nutrient shortage", "Below"],
+    ["Small hole in fruit, droppings, rot", "Fruit borer (anar butterfly) or fruit-piercing moth", "Fruit fly in cracked fruit", "Below"],
+    ["Silvery-brown scars on rind, curled leaves", "Thrips (kokda)", "Mites, sunburn", "Below"],
+]) ),
 ("fungal", "Fungal fruit rots and leaf spots", """
 """ + cards([
-    ("Fungus", "Anthracnose (Colletotrichum gloeosporioides)", "Sunken circular dark-brown to black spots on leaves and fruit, with pinkish spore masses in humid weather. Fruit can rot within a week. A Gujarat trial recorded up to 47.74% yield loss."),
-    ("Fungus", "Alternaria leaf and fruit spot, heart rot", "Small circular to irregular brown spots with rings on leaves and fruit. Inside, arils can show black heart rot."),
-    ("Fungus", "Cercospora spot", "Dark reddish-brown to blackish spots on leaves and rind, without the oily halo or L-shaped cracks of blight."),
+    ("Fungus", "Anthracnose (Colletotrichum gloeosporioides)", "Sunken dark spots on leaves and fruit, with pinkish spore masses in humid weather. A Gujarat trial reported up to 47.74% yield loss in untreated plots (one trial, one site)."),
+    ("Fungus", "Alternaria spot and heart rot", "Small brown spots with rings on leaves and fruit; arils can show black heart rot inside."),
+    ("Fungus", "Cercospora spot", "Dark reddish-brown spots on leaves and rind without the oily margin of blight."),
     ("Fungus", "Scab (Sphaceloma or Elsinoe)", "Corky raised scabs on the rind that lower the market grade."),
-    ("Fungus", "Phytophthora fruit rot", "Water-soaked brown-black soft rot on lower-canopy fruits in the monsoon."),
-    ("Post-harvest", "Aspergillus, Penicillium, Phomopsis, Rhizopus", "Enter through micro-cracks, borer holes or the calyx. Clean harvest and cold storage reduce them."),
+    ("Fungus", "Phytophthora fruit rot", "Water-soaked soft rot on lower-canopy fruit in the monsoon."),
+    ("Post-harvest", "Aspergillus, Penicillium, Phomopsis, Rhizopus", "Enter through micro-cracks, borer holes or the calyx; clean harvest and cold storage reduce them."),
 ]) + """
-<p>Managing these starts with the same cultural steps: sanitation, open canopy, avoiding wetting leaves late in the day, collecting and destroying cracked and rotted fruit, and bagging. In a JAU and SDAU Gujarat trial on Bhagwa in Mrig bahar, a tebuconazole with trifloxystrobin combination reduced leaf and fruit disease and raised yield from 8.23 to 15.75 kg per plant, but the research file notes that neither it nor the second-best combination was registered on pomegranate in the CIB&RC list it read. A trial result is not permission to spray. Registered single molecules and combinations for fruit spots exist, with pre-harvest intervals from 5 to 67 days depending on the product. Take the exact product, dose and interval from the current label.</p>"""),
+<p>ICAR-NRCP's cultural measures are sanitation, an open canopy, avoiding leaf wetness late in the day, collecting cracked and rotted fruit, and bagging (""" + ev("official") + """).</p>
+""" + chem_note("A Gujarat trial found a tebuconazole with trifloxystrobin combination reduced leaf and fruit disease and raised yield from 8.23 to 15.75 kg per plant in one site and period. Neither it nor the second-best combination was registered on pomegranate in the CIB&RC list we read. A trial result is not permission to spray.") + """
+<p>The CIB&RC fungicide list we read (30 September 2026) did include some single and mixed products registered for pomegranate fruit spots, with a wide range of pre-harvest intervals. We do not copy names, doses or intervals here. Take them from the current list and the pack label.</p>"""),
 ("nematode", "Root-knot nematodes", """
-<p>Meloidogyne incognita causes stunting, yellow leaves, small fruit and galls or knots on feeder roots, and its wounds let wilt fungi in. Reject any sapling that shows root galls. ICAR-NRCP lists neem cake at 100 to 500 g per plant with Purpureocillium lilacinum, Trichoderma and Aspergillus niger AN27. The research file found fluensulfone 2% GR registered for pomegranate at 40 g per plant (10 g per dripper) with a 91-day pre-harvest interval. Fluopyram 34.48% SC, which appears in an NRCP advisory, was registered only on tomato and cucumber in that file. Check the label and the interval before using either.</p>"""),
+<p>Meloidogyne incognita causes stunting, yellowing, small fruit and galls on feeder roots, and its wounds let wilt fungi in (""" + ev("official") + """). Reject any sapling that shows root galls. ICAR-NRCP lists neem cake with Purpureocillium lilacinum, Trichoderma and Aspergillus niger AN27 as biological options.</p>
+""" + chem_note("In the CIB&RC list we read, one granular nematicide (fluensulfone 2% GR) had a pomegranate entry with a long pre-harvest interval. Fluopyram, which appears in an ICAR-NRCP advisory, was listed there only for other crops. No dose is given here; read the live list and the label before using anything.")),
 ("pests", "The main pests at a glance", """
-""" + table(["Pest", "Damage", "Non-chemical control in the sources"], [
-    ["Fruit borer, anar butterfly (Deudorix isocrates)", "Larva bores into fruit, plugs the hole, fruit rots and drops. Flowering to maturity.", "Collect and destroy infested fruit; bag fruit after thinning; Trichogramma chilonis releases; neem or Bt"],
-    ["Thrips (kokda)", "Curled leaves, silvery-brown corky scars on rind", "Blue or yellow sticky traps, 10 to 15 per acre; conserve predators; neem"],
-    ["Aphids", "Sticky honeydew and sooty mould on tender shoots", "Conserve ladybirds and syrphid flies; lacewing grubs; marigold or maize border"],
+<p>Non-chemical measures below are those listed in the official sources we hold (DPPQ&S AESA 2014, ICAR-NRCP IDIPM 2023 and advisories). They are institutional recommendations, not controlled-trial results for every farm.</p>
+""" + table(["Pest", "Damage", "Non-chemical measures in the sources"], [
+    ["Fruit borer, anar butterfly (Deudorix isocrates)", "Larva bores into fruit and plugs the hole; fruit rots and drops. Flowering to maturity.", "Collect and destroy infested fruit; bag fruit after thinning; Trichogramma chilonis; neem or Bt as listed"],
+    ["Thrips (kokda)", "Curled leaves, silvery-brown corky scars on rind", "Blue or yellow sticky traps; conserve predators; neem as listed"],
+    ["Aphids", "Honeydew and sooty mould on tender shoots", "Conserve ladybirds and syrphid flies; lacewing grubs; border plants"],
     ["Ash whitefly", "Sooty mould on leaves", "Yellow sticky traps; avoid pyrethroids that flare whitefly"],
-    ["Mealybugs and scales", "Cottony clusters at calyx; fruit drop; encrusted twigs", "Prune infested twigs; trunk grease band against ants; Cryptolaemus ladybird"],
-    ["Fruit-piercing moths", "Pin-holes, fermentation and rot, August to October", "Remove the host weed Tinospora cordifolia; bag fruit; lights or smoke at night. Sprays do not work on adult moths"],
-    ["Stem borer and shot-hole borer", "Sawdust at the trunk; pin-holes and white frass", "Probe tunnels with wire; clear webs; keep 3 to 5 stems; burn heavily bored trees"],
+    ["Mealybugs and scales", "Cottony clusters at calyx; fruit drop; encrusted twigs", "Prune infested twigs; trunk band against ants; Cryptolaemus ladybird"],
+    ["Fruit-piercing moths", "Pin-holes, fermentation and rot, August to October in Mrig bahar", "Remove the host weed Tinospora cordifolia; bag fruit; night lights or smoke per the ICAR-NRCP advisory"],
+    ["Stem borer and shot-hole borer", "Sawdust at the trunk; pin-holes with white frass", "Probe tunnels; clear webs; keep several stems; burn heavily bored trees"],
     ["Mites", "Bronzing of leaf underside and rind", "Avoid dust and pyrethroids; conserve predatory mites"],
-    ["Termites", "Mud galleries on trunk in sandy arid soils", "Well-rotted FYM only; regular irrigation; scrape galleries; 3 to 5 stems"],
+    ["Termites", "Mud galleries on trunk in sandy arid soils", "Well-rotted FYM only; regular irrigation; scrape galleries"],
     ["Birds and bats", "Peck ripening fruit, which then rots", "Bird nets, bagging, reflective ribbon"],
 ]) + """
-<p>Bagging fruit with white butter-paper or polypropylene non-woven bags, 60 to 75 days after set and after thinning, reduces sunburn, thrips, fruit borer and fruit-piercing moth, at roughly Rs 1 per fruit in material cost before labour (ICAR-NRCP).</p>"""),
+<h3>Fruit bagging: what is claimed and what is not shown</h3>
+<p>ICAR-NRCP lists bagging with butter-paper or non-woven polypropylene bags after fruit set and thinning against sunburn, thrips, fruit borer and fruit-piercing moth (""" + ev("official") + """). We hold no controlled trial result on bagging for this page, so benefits are an institutional recommendation. Bag material, timing, cost and labour vary, and bagging does not replace field hygiene. Check timing and bag type with your KVK.</p>"""),
 ("chem", "Before you use any chemical", """
-""" + callout("warn", "Registered label first", "In India a pesticide must be registered for the crop and the pest. The research file counted only seven insecticides with a pomegranate label in the CIB&RC list of 30 September 2026 and very few acaricides or nematicides. We could not re-check the live lists from our systems. Read the current CIB&RC list and the pack label. If the product is not listed for pomegranate, do not use it.") + checks([
-    "Many older manuals list banned chemicals: carbaryl, benomyl, dichlorvos, dicofol, dinocap, endosulfan, methomyl, methyl parathion, phorate, phosphamidon, triazophos and tridemorph are banned; dimethoate is banned on fruit eaten raw. Never copy an old spray chart.",
-    "Do not spray broad-spectrum insecticides at peak bloom, because bees raise fruit set and quality.",
-    "Respect the pre-harvest interval printed on the label, counting back from your planned picking date.",
-    "For export, the whole fruit including peel is ground for residue testing. In German monitoring of pomegranates in 2022 to 2024, 25% of 117 samples exceeded EU limits, led by acetamiprid, flonicamid, sulfoxaflor, imazalil, buprofezin and chlorpyrifos.",
-    "Keep a spray diary with date, product, dose and field, because exporters and APEDA ask for it.",
-]) + "<p>If you plan to export, read the market and export guidance on APEDA's AnarNet system before choosing any spray.</p>"),
-("ipm", "A simple yearly prevention routine", """
+""" + callout("warn", "Registered label first", "In India a pesticide must be registered for the crop and the pest. Our research file counted only seven insecticides with a pomegranate entry in the CIB&RC list of 30 September 2026 and very few acaricides or nematicides. We could not re-check the live lists. Read the current CIB&RC list and the pack label. If the product is not listed for pomegranate, do not use it.") + checks([
+    "Older manuals list banned molecules. According to the CIB&RC banned list as read for our research file (31 July 2026), these include carbaryl, benomyl, dichlorvos, dicofol, dinocap, endosulfan, methomyl, methyl parathion, phorate, phosphamidon, triazophos and tridemorph, and dimethoate is restricted on fruit eaten raw. Check the live list.",
+    "Do not spray broad-spectrum insecticides at peak bloom; pollinators matter for fruit set (DPPQ&S, 2014).",
+    "Count back the pre-harvest interval on the label from the planned picking date.",
+    "Keep a spray diary with date, product, dose and plot. Exporters and APEDA ask for it.",
+    "For export, check the importing country's limits before choosing any spray. A German state laboratory's monitoring report for 2022 to 2024 listed several insecticide and fungicide residues among exceedances in pomegranates; it is a monitoring survey, not an Indian rule, and we did not re-check its figures.",
+]) ),
+("ipm", "A yearly prevention routine, from the sources", """
 """ + steps([
-    ("After harvest", "Prune, burn debris, paste cuts with 10% Bordeaux, disinfect tools between trees."),
-    ("Rest and stress", "Rest 60 to 90 days, then stress until leaf drop. Keep bare stems in the sun for 15 to 20 days where blight is present."),
+    ("After harvest", "Prune, burn debris, paste cuts as advised by ICAR-NRCP, and disinfect tools between trees."),
+    ("Rest and stress", "Follow the rest and stress practice that suits your bahar and soil; the <a href='/pomegranate-bahar/'>bahar guide</a> compares the sources."),
     ("Flower to fruit set", "Avoid sprays at peak bloom. Watch for thrips and borers. Keep irrigation steady after set."),
-    ("Fruit growth", "Thin to the right load, bag fruit, collect and destroy cracked or rotted fruit, and keep drains open."),
+    ("Fruit growth", "Thin to the right load, bag fruit if you choose to, collect and destroy cracked or rotted fruit, and keep drains open."),
     ("Harvest", "Pick clean, grade out damaged fruit and handle gently, because cracks and holes are doors for storage rots."),
 ]) ),
 ]
 
 FAQ = [
-    ("What are the main diseases of pomegranate in India?", "Bacterial blight (telya), the wilt complex (mar rog), fungal fruit rots and leaf spots such as anthracnose and Alternaria, and root-knot nematodes."),
-    ("What is the difference between blight and wilt?", "Blight is a bacterial disease of leaves, twigs and fruit with oily spots and cankers. Wilt is a soil-borne complex that kills branches or whole trees and blackens the wood."),
-    ("Why are my pomegranate fruits rotting?", "Common causes are anthracnose, Alternaria, Phytophthora in the monsoon, and entry through cracks and borer holes. Identify before you spray."),
-    ("Which pesticides are banned for pomegranate in India?", "The CIB&RC list read for the research file bans carbaryl, benomyl, dichlorvos, dicofol, dinocap, endosulfan, methomyl, methyl parathion, phorate, phosphamidon, triazophos and tridemorph. Check the current list."),
-    ("How do I protect fruit from the fruit borer?", "Collect and destroy infested fruit and bag fruit after thinning. Biological options include Trichogramma chilonis, neem and Bt."),
-    ("Does fruit bagging work?", "ICAR-NRCP lists bagging against sunburn, thrips, fruit borer and fruit-piercing moth, at about Rs 1 per fruit in material."),
+    ("What are the main diseases of pomegranate in India?", "ICAR-NRCP and trial papers describe bacterial blight (telya), the wilt complex (mar rog), fungal fruit rots and leaf spots, and root-knot nematodes."),
+    ("What is the difference between blight and wilt?", "Blight is a bacterial disease of leaves, twigs and fruit with oily spots and cankers. Wilt is a soil-borne complex that kills branches or whole trees. They can look alike at a distance, so confirm the cause."),
+    ("Why are my pomegranate fruits rotting?", "Possible causes are anthracnose, Alternaria, Phytophthora in the monsoon, and entry through cracks and borer holes. Cut a fruit open and show it to your KVK before spraying."),
+    ("Which pesticides are banned for pomegranate in India?", "The CIB&RC banned list as read for our research file includes carbaryl, benomyl, dichlorvos, dicofol, dinocap, endosulfan, methomyl, methyl parathion, phorate, phosphamidon, triazophos and tridemorph. Check the current list."),
+    ("How do I protect fruit from the fruit borer?", "The sources list collecting and destroying infested fruit, bagging after thinning, and biological options. Any chemical must have a current pomegranate label."),
+    ("Does fruit bagging work?", "ICAR-NRCP lists it against sunburn, thrips, fruit borer and piercing moth. We hold no controlled trial for it, so treat it as an institutional recommendation."),
     ("What is kokda in pomegranate?", "Kokda is the farmer name for thrips damage and related leaf curl, with silvery-brown scarring on the rind."),
-    ("Which sprays are safe for export fruit?", "Only those with a pomegranate label and a pre-harvest interval that you respect, checked against the importing country limits. Talk to your exporter and APEDA."),
+    ("Which sprays are safe for export fruit?", "Only products with a pomegranate label and a pre-harvest interval that you respect, checked against the importing country's limits. Talk to your exporter and APEDA."),
 ]
 PAS = ["pomegranate diseases list", "anar rog", "pomegranate fruit rot", "pomegranate pest control", "anthracnose pomegranate", "pomegranate fruit borer", "pomegranate thrips", "anar fal sadna"]
 RELATED = [("/bacterial-blight/", "Bacterial blight", "Telya in detail."), ("/pomegranate-wilt/", "Wilt (mar rog)", "The soil-borne complex."), ("/fruit-cracking/", "Fruit cracking", "Splits that are not blight.")]
 SOURCES = [
-    "ICAR-NRCP (2023). Integrated Disease and Insect Pest Management (IDIPM) Schedule.",
-    "DPPQ&S and NIPHM (2014). AESA IPM, Pomegranate, ppqs.gov.in.",
-    "ICAR-NRCP (2021). Fruit piercing moth advisory; ICAR-NRCP (2026) Wilt and Six-Step guides.",
-    "Golakiya et al. (2026). Indian J. Arid Hort. 8(1):56 to 60 (Gujarat anthracnose and fungicide trial).",
-    "CIB&RC. Banned, refused and restricted list (31 July 2026) and Major Uses of Pesticides lists (30 September 2026), as read for the research file. Check the live lists.",
-    "CVUA Stuttgart (2026). Pomegranates in Focus, update 2022 to 2024.",
-    "APEDA (2017). Procedure for Export of Pomegranates.",
+    S.IDIPM,
+    S.DPPQS,
+    S.PIERCING,
+    S.WILT,
+    S.GOLAKIYA,
+    S.CIBRC_FUNG,
+    S.CIBRC_INSECT,
+    S.CIBRC_BAN,
+    S.CVUA,
+    {"label": "APEDA (2017). Procedure for Export of Pomegranates", "type": "official", "note": "internal inconsistencies noted in our research file; confirm with APEDA"},
 ]

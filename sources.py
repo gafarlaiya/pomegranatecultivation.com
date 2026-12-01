@@ -21,3 +21,18 @@ def with_locator(src, loc=None, **kw):
         d["locator"] = loc
     d.update(kw)
     return d
+
+# ---- Batch 2 additions (URLs from docs/research-run-b.md) ----
+WILT = {"label": "ICAR-NRCP (2026). Wilt Disease Management", "url": "https://nrcpomegranate.in/wp-content/uploads/2026/02/59.-Wilt-Disease-Management.pdf", "type": "official", "note": "page numbers quoted in our research file; document not re-opened for this release"}
+MESTA = {"label": "Mesta et al. (2022). The Pharma Innovation Journal 11(5):2495 to 2499 (UHS Bagalkot wilt modules)", "url": "https://www.thepharmajournal.com/archives/2022/vol11issue5/PartAD/11-5-50-541.pdf", "type": "trial", "note": "one trial, one location, 2020 to 2021"}
+NAVYASHREE = {"label": "Navyashree et al. (2022). The Pharma Innovation Journal 11(4)", "url": "https://www.thepharmajournal.com/archives/?year=2022&vol=11&issue=4&ArticleId=12314", "type": "trial"}
+RADHIKA = {"label": "Radhika et al. (2022). The Pharma Innovation Journal 11(12)", "url": "https://www.thepharmajournal.com/archives/?year=2022&vol=11&issue=12&ArticleId=17769", "type": "trial"}
+GOLAKIYA = {"label": "Golakiya et al. (2026). Indian J. Arid Hort. 8(1):56 to 60 (Gujarat anthracnose and fungicide trial)", "url": "https://epubs.icar.org.in/index.php/IJAH/article/download/180031/66537/533092", "type": "trial", "note": "one location, 2018 to 2020"}
+PAVHANE = {"label": "Pavhane et al. (2022). The Pharma Innovation Journal 11(1):124 to 128", "url": "https://www.thepharmajournal.com/archives/?year=2022&vol=11&issue=1&ArticleId=11280", "type": "trial", "note": "abstract only"}
+DPPQS = {"label": "DPPQ&S and NIPHM (2014). AESA IPM, Pomegranate", "url": "https://ppqs.gov.in/sites/default/files/pomegranate.pdf", "type": "official"}
+PIERCING = {"label": "ICAR-NRCP (2021). Fruit piercing moth advisory, August 2021", "url": "https://nrcpomegranate.in/wp-content/uploads/2026/02/44.-Fruit-piercing-moth-Advisory-August-2021.pdf", "type": "official"}
+CIBRC_FUNG = {"label": "CIB&RC / PPQS. Fungicides: major uses of pesticides, as on 30.09.2026 (as read in our research file)", "url": "https://ppqs.gov.in/sites/default/files/Fungicide%20MUP%20%20as%20on%2030.09.2026.pdf", "type": "unverified", "note": "dated list; current status must be re-checked"}
+CIBRC_INSECT = {"label": "CIB&RC / PPQS. Insecticides: major uses of pesticides, as on 30.09.2026 (as read in our research file)", "url": "https://ppqs.gov.in/sites/default/files/MUP%20%28insecticide%29%20%2030.09.2026.pdf", "type": "unverified", "note": "dated list; current status must be re-checked"}
+NRAA = {"label": "NRAA and PMFBY (2022). Compendium (hail and frost)", "url": "https://pmfby.gov.in/compendium/General/1_2_3_merged.pdf", "type": "official"}
+CIBRC_BAN = {"label": "CIB&RC. List of pesticides banned, refused registration and restricted in use, 31 July 2026 (as read in our research file)", "type": "unverified", "note": "no link recorded; find the live list on the CIB&RC website"}
+CVUA = {"label": "CVUA Stuttgart (2026). Pomegranates in Focus, update 2022 to 2024 (as read in our research file)", "type": "survey", "note": "German residue monitoring, not an Indian regulatory limit"}
