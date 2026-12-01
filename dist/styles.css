@@ -179,3 +179,6 @@ a.card:hover{border-color:var(--green-500)}
 .legend{margin:8px 0 12px;font-size:.88rem}.legend summary{cursor:pointer;font-weight:600}.legend ul{list-style:none;padding:0;margin:8px 0}.legend li{margin:6px 0}
 .srcs a{overflow-wrap:anywhere}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Round 3: long unbroken headings (e.g. the site name) must wrap on narrow screens */
+h1,h2,h3{overflow-wrap:break-word}
