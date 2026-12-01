@@ -43,6 +43,9 @@ for p, h in sorted(pages.items()):
     for m in re.finditer(r'<a href="(http[^"]+)"([^>]*)>', h):
         if not m.group(1).startswith("https://"): fails.append(f"{p}: non-https link {m.group(1)}")
         if "noopener" not in m.group(2) and "pomegranatecultivation.com" not in m.group(1) and "gujaratbio.com" not in m.group(1) and "wa.me" not in m.group(1): fails.append(f"{p}: external link without noopener {m.group(1)}")
+    for m in re.finditer(r"<img\b([^>]*)>", h):
+        am = re.search(r'alt="([^"]*)"', m.group(1))
+        if not am or not am.group(1).strip(): fails.append(f"{p}: image without alt text")
     for pat, why in FORBID:
         if why.startswith("page:") and why[5:] != p: continue
         if pat in h: fails.append(f"{p}: forbidden phrase '{pat}' ({why})")

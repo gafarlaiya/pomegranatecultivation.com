@@ -143,7 +143,7 @@ if __name__ == "__main__":
     for a in ARTICLES:
         pg = vars(a)
         scripts = '<script src="/calc.js"></script><script src="/calc-ui.js"></script>\n' if pg.get("SCRIPTS") else ""
-        write(a.PATH, shell(a.PATH, a.TITLE, a.DESC, article.render(pg, None), [("/", "Home")], schemas=article.schemas(SITE, pg), scripts=scripts, image=a.IMG[0]))
+        write(a.PATH, shell(a.PATH, a.TITLE, a.DESC, article.render(pg, None), [("/", "Home")], schemas=article.schemas(SITE, pg), scripts=scripts, image=(a.IMG[0] if getattr(a, "IMG", None) else None)))
     write("/404.html", shell("/404.html", "Page not found | PomegranateCultivation.com", "This page does not exist.",
                              '<div class="container reading section"><h1>This page does not exist</h1><p>Try the <a href="/">home page</a> or the <a href="/pomegranate-diseases/">disease finder</a>.</p></div>'), live=False)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in SITEMAP) + "</urlset>\n"
