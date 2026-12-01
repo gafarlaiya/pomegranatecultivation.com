@@ -15,3 +15,6 @@ Differential diagnosis table (9 causes incl. waterlogging, salinity, nutrient sh
 Physiological vs blight comparison table; causes table with evidence strength and limits; Jalore Seedless conflict stated openly; management hierarchy (water, test, protect, supporting sprays); boron spray rate withheld because figures conflict; kaolin strengths withheld; observation log; GA3/NAA flagged unregistered.
 ## Images
 Hero images removed from blight, wilt and cracking (provenance unverified, may be synthetic). Diseases hub keeps its GBO farm-visit photo of healthy fruit, captioned "Not a symptom reference". No symptom images added.
+
+## Round 3 independent-review corrections (1 Dec 2026)
+- Wilt item 10 locator PDF p. 6 (item 13 p. 7), merged from Batch 1; Cracking page and FAQ no longer mention the untraceable 0.2% boron figure; ethephon locator PDF p. 5 (internal register).
