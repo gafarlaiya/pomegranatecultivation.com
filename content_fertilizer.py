@@ -1,3 +1,4 @@
+import sources as S
 from article import table, callout, steps, checks, cards, ev, chem_note
 
 PATH = "/pomegranate-fertilizer/"
@@ -111,7 +112,7 @@ SECTIONS = [
     ["Sulphur", "Elemental sulphur 20 to 30 g per plant in the root zone", ev("official"), "Used in calcareous soil to lower pH around roots."],
     ["Zinc", "Foliar zinc sulphate 3 g per litre at leaf or bud initiation (ICAR-NRCP advisory); soil zinc sulphate 10 to 25 kg per hectare in trials", ev("official") + " (foliar) and " + ev("trial") + " (soil)", "Fruit size and sugar in trials. Do not treat a trial rate as a general rate."],
     ["Manganese", "Foliar manganese sulphate 6 g per litre at leaf or bud initiation (ICAR-NRCP advisory)", ev("official"), "Fruit size and juice in trials."],
-    ["Boron", "The ICAR-NRCP bimonthly advisory for Dec 2023 to Jan 2024 lists boric acid at 2.5 g per litre (0.25%) in its flowering and fruit-setting and fruit-enlargement stage sections, alongside zinc and manganese sulphates. This page does not give a spray count or interval: the advisory passages do not establish one. Some other material records 0.2% boric acid; it is a different reference and is not the same recommendation. Soil borax only rarely.", ev("official"), "ICAR-NRCP pairs foliar boron with soil gypsum to reduce young-fruit cracking. Narrow safe range. Spray only where need is confirmed, and only at the stages that advisory names."],
+    ["Boron", "One source in our research files records boric acid at 0.2%. The ICAR-NRCP advisory for Dec 2023 to Jan 2024 records 2.5 g per litre in its flowering and fruit-setting section and again in its fruit-enlargement section, with zinc and manganese sulphates (PDF pp. 3 to 4). We have not established how the two figures relate. The advisory passages give no spray count, interval or \"before bud\" timing, so none is given here. Soil borax only rarely.", ev("official"), "An institutional source reference, not a prescription or a validated field recommendation for every product and condition. Narrow safe range. Spray only where need is confirmed by a test or a trained adviser, and check the product label."],
     ["Iron", "Iron sulphate with FYM to soil on calcareous soil; chelated iron foliar in trials", ev("trial"), "Pale new leaves in calcareous soils are one possible sign. Salinity and root damage cause similar signs."],
 ]) + "<p class=\"small\">Foliar concentrations above are as printed by the cited source. They are not a blanket recommendation for every orchard.</p>"),
 ("test", "Soil, water and leaf testing", """
@@ -167,7 +168,7 @@ SOURCES = [
     {"label": "NHB. Pomegranate crop guide", "url": "https://nhb.gov.in/report_files/pomegranate/POMEGRANATE.htm", "type": "extension", "locator": "Section 5.5"},
     {"label": "Nadkarni et al. (2018). Split application of NPK in pomegranate. Int. J. Chem. Stud. 6(6):762 to 764", "url": "https://www.chemijournal.com/archives/2018/vol6issue6/PartN/6-6-7-413.pdf", "type": "trial", "note": "MPKV dose pending verification"},
     {"label": "Rawat et al. (2023). The Pharma Innovation Journal 12(10):1728 to 1731 (SKRAU Bikaner trial)", "url": "https://www.thepharmajournal.com/archives/2023/vol12issue10/PartU/12-10-109-935.pdf", "type": "trial"},
-    {"label": "ICAR-NRCP. Bimonthly Advisory for Bearing Pomegranate Orchards, Dec 2023 to Jan 2024", "url": "https://nrcpomegranate.in/wp-content/uploads/2025/09/147.pdf", "type": "official", "locator": "pp. 3 to 4 (micronutrients, FYM)"},
+    dict(S.ADVISORY, locator="PDF pp. 3 to 4 (micronutrients including boric acid, sections II.B.I and II.B.II; FYM); PDF p. 3 (gypsum, magnesium sulphate)"),
     {"label": "ICAR-NRCP. Frequently Asked Questions on Pomegranate (2018)", "url": "https://nrcpomegranate.in/wp-content/uploads/2025/09/FAQ-English.pdf", "type": "official", "locator": "gypsum, sulphur, boron, green manure answers"},
     {"label": "Kumar et al. (2019). Flower regulation in pomegranate: a review. Fruits 74(4)", "url": "https://revues.cirad.fr/index.php/fruits/article/download/37309/37299/44448", "type": "trial", "locator": "micronutrient trials, Table 5"},
     {"label": "Kumari et al. (2024). J. Agric. Res. Technol. 49(1), citing Aseri et al. (2008)", "url": "https://jart.co.in/uploads/168/15449_pdf.pdf", "type": "trial", "locator": "Azotobacter and mycorrhiza"},
