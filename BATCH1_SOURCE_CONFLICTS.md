@@ -19,3 +19,7 @@ Method: conflicting sources are shown side by side, never averaged. Items below 
 | 14 | Clogging FAQ Q72 | Not re-opened | Pointer only |
 | 15 | Reachability of all source URLs | Cannot test from workspace | Check manually |
 | 16 | Bordeaux paste / tool disinfection strengths | Deferred to Batch 2 verification | n/a |
+
+## Added 1 Dec 2026 after independent review (internal only; not shown on public pages)
+- Ethephon figures withheld from the Bahar page. For the reviewer: FAQ 2018 Q18 gives 39% product at 1 to 2 ml/L (0.5 ml/L if almost all leaves have fallen); the IDIPM 2023 and a CIB&RC list read 30.09.2026 give 2.0 to 2.5 ml/L (long PHI printed); the Dec 2023 to Jan 2024 advisory gives separate formulations and rates for different stress conditions (reviewer: PDF pp. 4 to 5), not yet transcribed or compared. Current CIB&RC status and intended use unverified.
+- Boron: reviewer confirmed the Dec 2023 to Jan 2024 advisory states boric acid 2.5 g/L (0.25%) at flowering/fruit-setting and fruit-enlargement stages, with zinc and manganese sulphates, and gypsum 1.14 kg/tree with MgSO4 300 g/tree in the nutrient section. The "three sprays: before bud and two at 30-day gaps" schedule is NOT established by those passages and was removed from the Fertilizer and Cracking pages. The 0.2% figure is a separate reference and is no longer described as the same recommendation. Exact page locators still to be added.

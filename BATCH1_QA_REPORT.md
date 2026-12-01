@@ -14,3 +14,6 @@ Ceiling held below 80 until review and source checks are done.
 
 ## Manual checks still needed
 Mobile table scroll in a real browser; calculator in browser (logic tested in Node, UI wiring not browser-tested); click every source link.
+
+## Independent review round 1 (1 Dec 2026): changes made
+C2 ethephon rates removed from public Bahar page; C3 boron attributed to the Dec 2023 to Jan 2024 advisory, unsupported three-spray schedule removed from Fertilizer and Cracking. Still open: regulatory checks, browser tests, link clicks, expert review, re-scoring. Status remains QA PENDING.

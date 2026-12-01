@@ -30,7 +30,7 @@ SECTIONS = [
     ["Fruit bagging with butter-paper or polypropylene non-woven bags, and windbreaks", "Official recommendation; buffers surface temperature and humidity swings", "ICAR-NRCP FAQ (2018); ICAR-CIAH (2018)"],
     ["A single late spray of an unregistered growth regulator or a proprietary anti-cracking tonic after cracking has started", "Not verified, unproven. GA3 and NAA have no pomegranate label", "CIB&RC PGR list as read for the research file"],
 ]) + """
-<p>Boric acid sprays in ICAR-NRCP's programme are three sprays: one before bud, then two at 30-day gaps after fruit set, at 2.5 g per litre (0.25%). It pairs foliar boron with soil gypsum to reduce cracking of young fruit. Boron has a narrow safe margin, so measure carefully.</p>"""),
+<p>ICAR-NRCP pairs foliar boron with soil gypsum to reduce cracking of young fruit. Boron has a narrow safe margin, so measure carefully.</p>"""),
 ("irrigation", "Irrigation after fruit set", """
 <p>Water behaviour is the single most useful thing to fix. In an abstract cited by the research file, a 5-day irrigation interval on light soil gave 21.3% cracked fruit. Match drip to the daily table in the <a href="/pomegranate-irrigation/">irrigation guide</a>, check soil moisture by hand at 15 to 20 cm, and avoid long gaps. If rain is forecast after a dry spell, do not irrigate heavily just before it. On light soil, shorter and more frequent irrigations are safer than long gaps followed by a flood.</p>""" + callout("tip", "Keep records", "Note the date each time cracking appears, together with the last irrigation and the last rain. In two seasons you will see your own pattern, which is more useful than a general rule.")),
 ("sun", "Sunburn, hail, wind and cold: protecting the rind", """
@@ -55,7 +55,7 @@ FAQ = [
     ("Why do pomegranate fruits crack?", "Mostly because soil moisture swings: a dry spell hardens the rind and sudden rain or heavy irrigation swells the arils. Heat, low boron and calcium, sunburn and soft-rind varieties add to it."),
     ("How do I stop pomegranate fruit cracking?", "Keep drip irrigation even, mulch the basin, correct calcium and boron, bag fruit and use windbreaks. ICAR-CIAH and ICAR-NRCP list these."),
     ("Which spray prevents cracking?", "Boron and calcium nutrition help the rind. A late spray of an unregistered growth regulator or tonic after cracking starts is not verified and does not reverse it."),
-    ("Does boron reduce cracking?", "ICAR-NRCP pairs foliar boric acid at 2.5 g per litre, three sprays, with soil gypsum to reduce young-fruit cracking."),
+    ("Does boron reduce cracking?", "ICAR-NRCP pairs foliar boron with soil gypsum to reduce young-fruit cracking."),
     ("Which varieties crack the most?", "Soft or thin-rind types like Ganesh, Dholka and Jalore Seedless under irregular moisture. Jalore Seedless showed the least cracking in the arid zone in an ICAR-CIAH report."),
     ("Is cracking worse in some bahars?", "Yes. Hot dry days with cool humid nights are risky in Mrig bahar (November to January) in Rajasthan and Gujarat and in Hasta bahar (February to April) in Maharashtra."),
     ("How much crop is lost to cracking?", "25 to 60% in arid and semi-arid belts, according to ICAR-CIAH."),
