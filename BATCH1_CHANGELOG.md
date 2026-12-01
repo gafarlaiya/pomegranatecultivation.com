@@ -26,3 +26,8 @@ Branch: quality/batch-1-fertilizer-bahar-irrigation. Not merged, not deployed. m
 - Public 0.2% boric-acid figure removed from Fertilizer; regression rule added blocking an unverified 0.2% boron rate.
 - Ethephon advisory locator narrowed to PDF p. 5 (internal register only; public Bahar page stays rate-free).
 - Morwal citation unchanged: printed pagination 270 to 276 is correct; the URL filename suffix 280-286 is not article pagination.
+
+## Round 3B corrections (1 Dec 2026, after the independent R3B review)
+- C3 had NOT been complete on Batch 1: the Fruit Cracking page still showed 'foliar boric acid 0.2 to 0.25%' and 'chelated micronutrient mix at 3 g per litre'. Now fixed: that table row, the boron paragraph, the FAQ, the timeline lines and the Pavhane source entry were replaced with the source-qualified wording (advisory 2.5 g/L, PDF pp. 3 to 4, no spray count, not shown to be a cracking treatment; gypsum/MgSO4 PDF p. 3). Fertilizer cracking FAQ softened.
+- Scanner false negative fixed: new rules for boric acid/boron percentage rates and ranges (0.2 to 0.25%, en-dash, spaced, 'per cent') and for chelated-mix doses; tools/regress_selftest.py fixture test (11 must-fail incl. the exact old row, 3 must-pass); positive check that the cracking page carries the attributed 2.5 g/L statement and PDF pp. 3 to 4.
+- Negative test: the new scanner run on the pre-fix Batch 1 commit c737f4c fails on the old row in both dist and content_cracking.py (log: negtest-pre-fix-batch1.txt).

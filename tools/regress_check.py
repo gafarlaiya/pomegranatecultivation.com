@@ -19,6 +19,8 @@ RULES = [
  ("bahar page: ml per litre/ml/L at all", r"\bml(\s*per\s*litre|/L)\b", "pomegranate-bahar"),
  ("unsupported three-spray boron schedule", r"three sprays|twice at 30|30-day gaps?|before bud and twice", None),
  ("unverified 0.2% boric acid rate in public output", r"0\.2\s*%[^.]{0,60}boric|boric[^.]{0,80}0\.2\s*%|boron[^.]{0,80}0\.2\s*%", None),
+ ("boric acid/boron/borax percentage rate or range", r"(boric acid|boron|borax)(?:[^.]|(?<=\d)\.(?=\d)){0,100}?(?<![\d.])(0?\.\d+|[01](\.\d+)?)\s*(%|per\s*cent)|(?<![\d.])(0?\.\d+|[01](\.\d+)?)\s*(to|-|\u2013|\u2014|and)\s*\d+(\.\d+)?\s*(%|per\s*cent)[^.]{0,60}(boric acid|boron|borax)|(?<![\d.])(0?\.\d+|[01](\.\d+)?)\s*(%|per\s*cent)[^.]{0,60}(boric acid|boron|borax)", None),
+ ("chelated micronutrient mix dose", r"chelated[^.]{0,80}\d+(\.\d+)?\s*g\b", None),
  ("0.25% presented as equal to the advisory figure", r"2\.5 g per litre\s*\(0\.25%\)", None),
  ("wilt thresholds merged", r"25% canopy loss or dry branches|25% dry branches or canopy loss|more than 25% of (its|the) canopy (wilted|wilting)", None),
  ("stale 'did not re-open' sentence", r"We did not re-open the PDF", None),
@@ -34,6 +36,7 @@ for p, h in files.items():
 for p, s in srcs.items():
     scan("src", s, os.path.relpath(p, ROOT))
 # positive checks (only if the page exists)
+cr = None
 def page(n):
     p = f"{ROOT}/dist/{n}/index.html"
     return text(read(p)) if os.path.exists(p) else None
@@ -48,6 +51,10 @@ m = re.search(r"ADVISORY = \{[^\n]*", sp)
 if m and not ("PDF p. 3 (gypsum" in m.group(0) and "p. 1" not in m.group(0).replace("pp. 1", "")): fails.append("ADVISORY locator wrong (gypsum must be PDF p. 3)")
 m = re.search(r"WILT = \{[^\n]*", sp)
 if m and not all(k in m.group(0) for k in ("PDF p. 6, item 10", "PDF p. 7, item 13", "PDF pp. 1 to 2")): fails.append("WILT locators missing")
+c = page("fruit-cracking")
+if c:
+    if not re.search(r"boric acid at 2\.5 g per litre", c): fails.append("cracking page missing attributed 2.5 g/L advisory statement")
+    if not re.search(r"PDF pp\. 3 to 4", c): fails.append("cracking page missing advisory locator PDF pp. 3 to 4")
 print(f"regress_check: {len(files)} html files, {len(srcs)} source files, {len(RULES)} rules, positive checks run: {bool(w)}")
 for f in fails: print(" FAIL", f)
 print("REGRESSION OK" if not fails else f"{len(fails)} FAILURES")
